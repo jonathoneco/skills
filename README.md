@@ -18,8 +18,6 @@ Skills sit in category folders under `skills/`, the same shape as [mattpocock/sk
 
 Each category folder has a `README.md` listing its skills, generated from each skill's frontmatter. Matt's repo also uses `misc/` (kept but rarely used), `in-progress/`, and `deprecated/`; add one of those folders when a skill needs it.
 
-[`mode/`](./mode/README.md) holds the working mode: hooks for Claude Code and Codex that have the agent load the `principle-*` skills at the moments they apply, so the user doesn't have to name them.
-
 Four files run the repo:
 
 - [`scripts/category-readmes.sh`](./scripts/category-readmes.sh) regenerates each category's `README.md` from its skills' frontmatter. Run it after adding, removing, or redescribing a skill.
@@ -44,11 +42,11 @@ Every skill here is installed at all times, so a skill's `description` decides w
   - Skills that launch several model runs, so a description must not start one by accident: `arena`, `swarm`, `hillclimb`, `interrogate`. Their `agents/openai.yaml` sets `allow_implicit_invocation: false`, which keeps them out of Codex's list.
   - Skills that load too rarely to earn a description in every prompt, loaded by name from another skill or typed by the user: `writing-beats`, `writing-fragments`, `writing-shape`, `grill-with-docs`, `loop-me`, `teach`, `automate-me`, `ponytail`, `ponytail-help`, `ponytail-gain`, `ponytail-debt`, `ponytail-review`, `ponytail-audit`, `improve-codebase-architecture`, `eval`, `perf-issue`, `create-verification-skill`, `maintain-verification-skill`, `trace-forensics`. Their `agents/openai.yaml` sets `allow_implicit_invocation: false`.
 
-The 24 `principle-*` skills in `skills/reasoning/` auto-load by their descriptions, and the [working mode](./mode/README.md) names them at the moments they apply.
+The 24 `principle-*` skills in `skills/reasoning/` auto-load by their descriptions.
 
 ## Install
 
-### Everything shared, with the rules and the working mode
+### Everything shared, with the rules
 
 ```bash
 git clone https://github.com/jonathoneco/skills.git ~/src/skills
@@ -56,7 +54,7 @@ cd ~/src/skills && DO_NOT_TRACK=1 npx skills experimental_install
 python3 -I ~/src/skills/skills/engineering/setup-skills/setup.py
 ```
 
-The `npx` line fetches the pinned third-party skills into the checkout; the script then links the ones a shared skill names (today `herdr`, `notion-cli`, `playwright-cli`), and names any still missing. The script links every skill into `~/.agents/skills` (Codex) and `~/.claude/skills` (Claude Code), writes `rules/core.md` between marker comments in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, and adds the [working mode](./mode/README.md)'s hooks to both tools. Your own text outside the markers, your own skill folders, and your own hooks stay as they are. Type `/setup-skills` later to pull the checkout and run it again; a rerun with nothing new changes nothing. `python3 -I skills/engineering/setup-skills/selftest.py` checks the script against throwaway home folders.
+The `npx` line fetches the pinned third-party skills into the checkout; the script then links the ones a shared skill names (today `herdr`, `notion-cli`, `playwright-cli`), and names any still missing. The script links every skill into `~/.agents/skills` (Codex) and `~/.claude/skills` (Claude Code), and writes `rules/core.md` between marker comments in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. Your own text outside the markers, your own skill folders, and your own hooks stay as they are. Type `/setup-skills` later to pull the checkout and run it again; a rerun with nothing new changes nothing. `python3 -I skills/engineering/setup-skills/selftest.py` checks the script against throwaway home folders.
 
 ### Single skills with the `skills` CLI
 
