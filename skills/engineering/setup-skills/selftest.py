@@ -53,6 +53,8 @@ claude_md = read(os.path.join(home, ".claude", "CLAUDE.md"))
 check("fresh: rules block holds core.md", read(os.path.join(ROOT, "rules", "core.md")).strip() in claude_md)
 check("fresh: Codex rules match Claude's", read(os.path.join(home, ".codex", "AGENTS.md")) == claude_md)
 check("fresh: a shared skill resolves in both tools", all(os.path.isfile(os.path.join(home, d, "skills", "explainer", "SKILL.md")) for d in (".agents", ".claude")))
+check("fresh: no hooks are added to either tool",
+      "hooks" not in json.load(open(os.path.join(home, ".claude", "settings.json"))) and not os.path.lexists(os.path.join(home, ".codex", "hooks.json")))
 before = snapshot(home)
 run(home)
 check("rerun: nothing changes", snapshot(home) == before)
@@ -67,8 +69,16 @@ os.makedirs(os.path.dirname(gone))
 os.symlink(os.path.join(ROOT, "skills", "engineering", "herdr-scratch"), gone)
 write(os.path.join(home, ".claude", "CLAUDE.md"), "# Mine\n\nAlways use tabs.\n")
 old_hook = 'm="$HOME/src/skills/mode/hooks/mode.py"; [ ! -f "$m" ] || python3 -I "$m" prompt'
+old_stop = 'm="$HOME/src/skills/mode/hooks/mode.py"; [ ! -f "$m" ] || python3 -I "$m" stop'
 other_hook = {"hooks": [{"type": "command", "command": "echo mine"}]}
-write(os.path.join(home, ".claude", "settings.json"), json.dumps({"model": "opus", "hooks": {"UserPromptSubmit": [other_hook, {"hooks": [{"type": "command", "command": old_hook}]}]}}))
+write(os.path.join(home, ".claude", "settings.json"), json.dumps({"model": "opus", "hooks": {
+    "UserPromptSubmit": [other_hook, {"hooks": [{"type": "command", "command": old_hook}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": old_stop}]}]}}))
+codex_mine = {"type": "command", "command": "echo codex-mine", "timeout": 7}
+codex_mode = {"type": "command", "command": 'm="$HOME/src/skills/mode/hooks/mode.py"; [ ! -f "$m" ] || python3 -I "$m" --codex prompt', "timeout": 5}
+write(os.path.join(home, ".codex", "hooks.json"), json.dumps({"hooks": {
+    "UserPromptSubmit": [{"hooks": [codex_mine, codex_mode]}],
+    "Stop": [{"hooks": [dict(codex_mode, command=codex_mode["command"].replace("prompt", "stop"))]}]}}))
 write(os.path.join(home, ".codex", "config.toml"), 'model = "x"\n\n[features]\nweb_search = true\n\n[tui]\nx = 1\n')
 out = run(home)
 check("existing: the user's own skill folder is kept", read(os.path.join(mine, "SKILL.md")) == "my own diagrams\n" and "kept " + mine in out)
@@ -77,8 +87,10 @@ text = read(os.path.join(home, ".claude", "CLAUDE.md"))
 check("existing: the user's rules stay above the block", text.startswith("# Mine\n\nAlways use tabs.\n\n<!-- from"))
 settings = json.load(open(os.path.join(home, ".claude", "settings.json")))
 prompt = settings["hooks"]["UserPromptSubmit"]
-check("existing: the user's own hook and model are kept", prompt[0] == other_hook and settings["model"] == "opus")
-check("existing: an old mode hook is replaced, not doubled", len(prompt) == 2 and ROOT in prompt[1]["hooks"][0]["command"])
+check("existing: the user's own hook and model are kept", other_hook in prompt and settings["model"] == "opus")
+check("existing: an old mode hook is removed, and an event it alone held goes", prompt == [other_hook] and "Stop" not in settings["hooks"])
+check("existing: Codex keeps the user's handler and loses the mode's, in the same group",
+      json.load(open(os.path.join(home, ".codex", "hooks.json"))) == {"hooks": {"UserPromptSubmit": [{"hooks": [codex_mine]}]}})
 toml = read(os.path.join(home, ".codex", "config.toml"))
 check("existing: hooks go into the [features] table", "[features]\nhooks = true\nweb_search = true\n" in toml and toml.count("[features]") == 1)
 write(os.path.join(home, ".claude", "CLAUDE.md"), text.replace("# Agent rules", "# Stale rules") + "\nMy footer.\n")
@@ -93,13 +105,9 @@ run(home, CLAUDE_CONFIG_DIR=claude_dir, CODEX_HOME=codex_dir)
 check("config dirs: Claude Code's rules, settings, and skills land in CLAUDE_CONFIG_DIR",
       all(os.path.exists(os.path.join(claude_dir, f)) for f in ("CLAUDE.md", "settings.json", "skills/explainer/SKILL.md"))
       and not os.path.exists(os.path.join(home, ".claude")))
-check("config dirs: Codex's rules and hooks land in CODEX_HOME",
-      all(os.path.exists(os.path.join(codex_dir, f)) for f in ("AGENTS.md", "hooks.json", "config.toml"))
+check("config dirs: Codex's rules and config land in CODEX_HOME",
+      all(os.path.exists(os.path.join(codex_dir, f)) for f in ("AGENTS.md", "config.toml"))
       and not os.path.exists(os.path.join(home, ".codex")))
-toml = read(os.path.join(codex_dir, "config.toml"))
-hooks_path = os.path.join(codex_dir, "hooks.json")
-check("config dirs: each working-mode hook is trusted for Codex",
-      all(f'[hooks.state."{hooks_path}:{e}:0:0"]' in toml for e in ("user_prompt_submit", "pre_tool_use", "post_tool_use", "stop")))
 sys.path.insert(0, os.path.dirname(SETUP))
 import setup  # noqa: E402
 stop_hook = {"command": 'm="$HOME/src/skills/mode/hooks/mode.py"; [ ! -f "$m" ] || python3 -I "$m" --codex stop', "timeout": 5, "type": "command"}

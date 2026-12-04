@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install this checkout's shared skills, rules, and working-mode hooks for Claude Code and Codex.
+"""Install this checkout's shared skills and rules for Claude Code and Codex.
 
 Run it as `python3 -I <checkout>/skills/engineering/setup-skills/setup.py`. Every step converges:
 a second run changes nothing, and a run after `git pull` brings the install up to date. Anything
@@ -23,14 +23,8 @@ SHARED = ("engineering", "knowledge", "reasoning")
 BEGIN = "<!-- from jonathoneco/skills · rerun /setup-skills to update · edit outside this block -->"
 END = "<!-- end jonathoneco/skills -->"
 
-HOOK_SCRIPT = os.path.join(ROOT, "mode", "hooks", "mode.py")
-# event, subcommand, Claude Code matcher, Codex matcher (mode/README.md)
-HOOKS = [
-    ("UserPromptSubmit", "prompt", None, None),
-    ("PreToolUse", "pretool", "Edit|Write|MultiEdit|NotebookEdit|Bash|Agent|Task|mcp__.*", "apply_patch|Bash|spawn_agent|mcp__.*"),
-    ("PostToolUse", "posttool", "Bash|Read|Grep|Glob|WebFetch|Agent|Task", "apply_patch|Bash"),
-    ("Stop", "stop", None, None),
-]
+# A handler that runs this path is a working-mode hook from an earlier install; setup removes it.
+RETIRED_HOOK = "/mode/hooks/mode.py"
 
 report = []
 
@@ -134,42 +128,45 @@ def write_rules():
             note(f"{path}: rules block already current")
 
 
-def hook_command(sub, codex):
-    flag = "--codex " if codex else ""
-    return f'm="{HOOK_SCRIPT}"; [ ! -f "$m" ] || python3 -I "$m" {flag}{sub}'
-
-
-def merge_hooks(data, codex):
-    """Replace every working-mode entry with this checkout's, whichever checkout the old one ran."""
-    hooks = data.setdefault("hooks", {})
-    for event, sub, claude_matcher, codex_matcher in HOOKS:
-        kept = [e for e in hooks.get(event, []) if not any("/mode/hooks/mode.py" in h.get("command", "") for h in e.get("hooks", []))]
-        entry = {"hooks": [{"type": "command", "command": hook_command(sub, codex), "timeout": 5}]}
-        matcher = codex_matcher if codex else claude_matcher
-        if matcher:
-            entry = {"matcher": matcher, **entry}
-        hooks[event] = kept + [entry]
+def drop_retired_hooks(data):
+    """Remove each working-mode handler, whichever checkout it ran, then any group and event that removal empties."""
+    hooks = data.get("hooks")
+    if not isinstance(hooks, dict):
+        return
+    for event in list(hooks):
+        groups = []
+        for group in hooks[event]:
+            handlers = group.get("hooks", [])
+            kept = [h for h in handlers if RETIRED_HOOK not in h.get("command", "")]
+            if len(kept) == len(handlers):
+                groups.append(group)
+            elif kept:
+                groups.append({**group, "hooks": kept})
+        if groups != hooks[event]:
+            if groups:
+                hooks[event] = groups
+            else:
+                del hooks[event]
 
 
 def update_json(path, change):
     if os.path.islink(path):
         note(f"kept {path}: it is a link, so its settings come from where it points")
         return
-    os.makedirs(os.path.dirname(path), exist_ok=True)
     before = open(path).read() if os.path.exists(path) else ""
     data = json.loads(before) if before.strip() else {}
     change(data)
-    after = json.dumps(data, indent=2) + "\n"
-    if after != before:
-        open(path, "w").write(after)
-        note(f"{path}: updated")
-    else:
+    if data == (json.loads(before) if before.strip() else {}):
         note(f"{path}: already current")
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(json.dumps(data, indent=2) + "\n")
+    note(f"{path}: updated")
 
 
 def claude_settings(quiet):
     def change(data):
-        merge_hooks(data, codex=False)
+        drop_retired_hooks(data)
         overrides = data.setdefault("skillOverrides", {})
         for name in quiet:
             overrides[name] = "name-only"
@@ -191,39 +188,23 @@ def trust_hash(event, group, hook):
 
 def codex_settings():
     hooks_path = os.path.join(CODEX, "hooks.json")
-    update_json(hooks_path, lambda data: merge_hooks(data, codex=True))
+    if os.path.lexists(hooks_path):
+        update_json(hooks_path, drop_retired_hooks)
     path = os.path.join(CODEX, "config.toml")
     before = open(path).read() if os.path.exists(path) else ""
     text = before
     section = re.search(r"^\[features\]\n(.*?)(?=^\[|\Z)", text, re.M | re.S)
     if section and re.search(r"^hooks\s*=", section.group(1), re.M):
         if not re.search(r"^hooks\s*=\s*true", section.group(1), re.M):
-            note(f"kept {path}: [features] sets hooks to something other than true; set `hooks = true` to turn the working mode on")
+            note(f"kept {path}: [features] sets hooks to something other than true; set `hooks = true` so Codex runs hooks")
     elif section:
         text = text[: section.start(1)] + "hooks = true\n" + text[section.start(1):]
     else:
         text = (text.rstrip() + "\n\n" if text.strip() else "") + "[features]\nhooks = true\n"
-    # Codex runs a hook only once it is trusted, and pins that trust to the entry's text. The
-    # working-mode entries come from this checkout, so the install trusts them; other hooks keep
-    # Codex's own prompt.
-    ours = {hook_command(sub, codex=True) for _, sub, _, _ in HOOKS}
-    for event, groups in json.load(open(hooks_path))["hooks"].items():
-        for gi, group in enumerate(groups):
-            for hi, hook in enumerate(group.get("hooks", [])):
-                if hook.get("command") not in ours:
-                    continue
-                header = f'[hooks.state."{hooks_path}:{event_key(event)}:{gi}:{hi}"]'
-                line = f'{header}\ntrusted_hash = "{trust_hash(event, group, hook)}"'
-                pin = re.compile(re.escape(header) + r'\ntrusted_hash = "[^"]*"')
-                if pin.search(text):
-                    text = pin.sub(lambda _: line, text, count=1)
-                else:
-                    if "[hooks.state]" not in text:
-                        text = text.rstrip("\n") + "\n\n[hooks.state]\n"
-                    text = text.rstrip("\n") + "\n\n" + line + "\n"
     if text != before:
+        os.makedirs(CODEX, exist_ok=True)
         open(path, "w").write(text)
-        note(f"{path}: hooks on and the working-mode hooks trusted")
+        note(f"{path}: hooks on")
     else:
         note(f"{path}: already current")
 
