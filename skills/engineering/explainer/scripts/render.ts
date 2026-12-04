@@ -105,13 +105,18 @@ export async function runTarget(suite: Suite, name: Exclude<TargetName, "check">
 
 /**
  * Where a run writes when `--out` is absent: `~/.local/state/agent-runs/<effort>/out`, so stills, PDFs and print pages
- * stay out of the synced notes. The effort is the folder under `agent-notes/` that holds the suite, else the suite
- * folder's own name.
+ * stay out of the synced wiki and the suite's worktree. The effort is the folder after the last `work/` in the suite's
+ * path, else after `raw/efforts/`, else after `raw/`, else the suite folder's own name.
  */
 export function defaultOut(suiteDir: string) {
   const parts = path.resolve(suiteDir).split(path.sep);
-  const i = parts.lastIndexOf("agent-notes");
-  const effort = i >= 0 && parts[i + 1] ? parts[i + 1] : path.basename(path.resolve(suiteDir));
+  const work = parts.lastIndexOf("work");
+  const raw = parts.lastIndexOf("raw");
+  const effort =
+    (work >= 0 && parts[work + 1]) ||
+    (raw >= 0 && parts[raw + 1] === "efforts" && parts[raw + 2]) ||
+    (raw >= 0 && parts[raw + 1]) ||
+    path.basename(path.resolve(suiteDir));
   return path.join(os.homedir(), ".local", "state", "agent-runs", effort, "out");
 }
 

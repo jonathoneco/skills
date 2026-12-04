@@ -8,7 +8,7 @@ A **journey** is the worked case walked through the flow, step by step. A spec t
 
 1. **Parts.** Name each part and what it does, from the code and the rulings. Done when every part a journey will touch is named.
 2. **Worked case.** Pick the one real case the page follows, from the records those parts handle. Done when its ids and states are written down.
-3. **First journey.** Trace the case through the parts hop by hop with the `how` skill, naming each hop's mechanism, such as a direct call, an event, a read, or a timer, and what the product's users see or get. Done when every hop cites the symbol that does it, each hop re-read from the source rather than from memory of the argument.
+3. **First journey.** Trace the case through the parts hop by hop with pstack's `how`, naming each hop's mechanism, such as a direct call, an event, a read, or a timer, and what the product's users see or get. Done when every hop cites the symbol that does it, each hop re-read from the source rather than from memory of the argument.
 4. **Further journeys.** Add a journey for each mechanism, hold, race, or delivery case the first did not show, enumerating the outcomes of any event with several. Done when every mechanism, hold, race, and delivery case has a journey, and every outcome of an event with several is shown.
 5. **Change.** For each part that changes, set today against the proposal on the same case. Done when each part's one difference is named.
 6. **Failures.** For each failure a journey can hit, find how the product's staff see it and the tool or surface that repairs it live. Done when each failure has both, or the page says plainly that none exists.

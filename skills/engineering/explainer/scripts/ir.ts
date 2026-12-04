@@ -8,7 +8,7 @@ export type Fragment = DefaultTreeAdapterMap["documentFragment"];
 export const STATES = ["open", "waiting", "settled"] as const;
 export type CallState = (typeof STATES)[number];
 
-/** The grades of the `grading-evidence` skill. */
+/** The five grades of SKILL.md's step 2. */
 export const GRADES = ["observed", "supported", "inferred", "speculative", "unknown"] as const;
 export type Grade = (typeof GRADES)[number];
 

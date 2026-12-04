@@ -1,3 +1,0 @@
-interface:
-  display_name: "Babysit PR"
-  short_description: "Work a PR until every required check passes"

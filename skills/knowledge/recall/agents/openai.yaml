@@ -1,3 +1,5 @@
 interface:
   display_name: "Recall"
   short_description: "Find earlier sessions' work and decisions"
+policy:
+  allow_implicit_invocation: false

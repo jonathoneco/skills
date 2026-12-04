@@ -1,3 +1,0 @@
-interface:
-  display_name: "Clarify"
-  short_description: "Explain the last message again, with context first"

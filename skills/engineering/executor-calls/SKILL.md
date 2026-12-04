@@ -1,6 +1,6 @@
 ---
 name: executor-calls
-description: "Use before writing Executor `execute` code, or when an Executor path is missing."
+description: "Use when about to write Executor `execute` code, or when an Executor path is missing."
 ---
 
 # Executor calls

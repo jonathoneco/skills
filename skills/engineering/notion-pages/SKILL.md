@@ -1,6 +1,6 @@
 ---
 name: notion-pages
-description: "Notion pages: making, editing, reading back, and checking one, and replying to its comments. Use whenever a session builds or changes a Notion page."
+description: "Use whenever a session builds or changes a Notion page. Notion pages: making, editing, reading back, and checking one, and replying to its comments."
 ---
 
 # Notion pages
@@ -65,7 +65,7 @@ What goes wrong:
 
 ## Links
 
-- **A page links only to what its reader can open:** another Notion page, a tracker issue, a pull request. What the reader needs from an artifact host, a repo doc, a local file, or agent notes is carried onto the page or dropped. A repo file path that tells someone in a checkout where to look stays as code text, even inside a pasted prompt.
+- **A page links only to what its reader can open:** another Notion page, a tracker issue, a pull request. What the reader needs from an artifact host, a repo doc, a local file, or the user's wiki is carried onto the page or dropped. A repo file path that tells someone in a checkout where to look stays as code text, even inside a pasted prompt.
 - A link to a page or a section is a native mention (`<mention-page url="…">`). A mention shows the target's own words, so keep the lead-in as text before it: "Records → " then the mention.
 - A table row has no text of its own, so a mention of one reads "Untitled". A link to a row, and any link inside a table cell, is a text link in your own words to the block's URL (`https://www.notion.so/<page-id>#<block-id>`, the URL "Copy link to block" gives); a click lands on the table, so the link text names the row ("Records and reads → arrivals").
 - Block ids change when a page is rebuilt, so every link into a rebuilt page breaks. After the last page of a set is rebuilt, resolve every mention and anchor link again.

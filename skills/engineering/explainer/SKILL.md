@@ -28,7 +28,7 @@ Take the shape from the ask, and read its file:
 - [decision-brief.md](decision-brief.md): puts calls in front of the user.
 - A page that explains how something works today, with nothing proposed: [spec.md](spec.md)'s Reasoning steps 1 to 4 and 6. Its takeaway carries how it works and how it fails, its asks may be none, and spec.md's page rules for today against the proposal and for what is outside the work do not apply. When the reader rules on a proposed change to what the page explains, the page is a spec: run all eight steps.
 
-Write three things in the effort's notes (the `agent-notes` skill):
+Write three things in the effort's draft notes (the Efforts rules in the user's wiki's `AGENTS.md`):
 
 - **The reader:** the one person the page is for, what they will decide or do after reading, and what they have not seen. That list holds each term, system, earlier decision, and premise the page needs. Your own context from this session counts as not seen. Note how this reader learns when the user or their rules say; with no word on it, the reader learns by seeing.
 - **The takeaway:** two or three sentences the reader should be able to say after reading.
@@ -41,8 +41,8 @@ Done when the notes hold all three, and the not-seen list names every term, syst
 Work the shape file's Reasoning steps. Three things hold for every shape:
 
 - **Trace the worked case.** Pick one real, named record and walk it through the mechanism, hop by hop, using only rules you can state. A hop that no stated rule produces is a finding: a gap in the design, or a rule you have not read yet. When no real record exists, build a case and label it as built.
-- **Sort the calls.** A call is anything that waits on a ruling. Sort findings and open questions as the `sort-findings` skill says. Each call gets its options, what each option means for each person it affects, and your pick. A call is **small** when it is cheap and easy to undo either way, and neither option changes what the reader or the product's users see or do. A call that is not small also gets its cost and what result would reverse the pick, as the `weighing` skill says. Mark each call open, waiting (with the measurement it waits on), or settled (with the ruling that settles it).
-- **Grade the claims** as the `grading-evidence` skill says. Each claim the page rests on goes into the agent context with its source and its grade.
+- **Sort the calls.** A call is anything that waits on a ruling. Put each finding and open question in one bucket, with its reason: **fix**, a certain defect, with the PR or file it lands in; **repair**, one record is wrong, not the mechanism; **call**, a choice whose options differ in what the product's users see, or one the user must rule on; **noted**, valid but not actionable now; **dismissed**, wrong or changing nothing, kept in view so the user can overrule it. Each call gets its options, what each option means for each person it affects, and your pick. A call is **small** when it is cheap and easy to undo either way, and neither option changes what the reader or the product's users see or do. A call that is not small also gets its cost, measured with its source and unit, and what result would reverse the pick. Mark each call open, waiting (with the measurement it waits on), or settled (with the ruling that settles it).
+- **Grade the claims.** Give each claim the strongest grade its evidence earns, and word it to match: **observed**, seen in its source (stated plainly, with the source where a reader would check it); **supported**, several observations converge and none states it ("The evidence points to X: A, B, and C."); **inferred**, reasoned out from things observed (hedged, with the chain shown); **speculative**, it fits, but so do other explanations ("One possibility is X, but nothing shows it", beside the others); **unknown**, looked for and not found (what was searched, and where). Each claim the page rests on goes into the agent context with its source and its grade.
 
 Several judgments that the reader makes apart from each other need several pages: read [several-pages.md](several-pages.md).
 
@@ -65,7 +65,7 @@ Then write the prose, as the `technical-writing` skill says. The page opens with
 - Set the worked case apart, above the first step that uses it.
 - Give each thing one name, the source's name, everywhere.
 - State what is true now. Round history and what you checked stay in the notes, except what the shape file asks the page to show. A section that reports live state, such as code, records, or a ticket, names what it read and when, such as a commit or a date.
-- Each claim names who is affected, the cause, and the change. A claim reads at its grade, worded as the `grading-evidence` skill's table says. A partial win is stated as partial.
+- Each claim names who is affected, the cause, and the change. A claim reads at its grade, worded as step 2 says. A partial win is stated as partial.
 - A call reads as its state. Around an open call, the prose holds each outcome. Each call that is not settled shows its options to the reader, in a decision card or a row of the small-calls table, as [decision-brief.md](decision-brief.md) says.
 - The human side holds what changes how the reader acts. Exact paths, commands, queries, and record ids go to the agent context, under the same names the page uses, written as instructions.
 

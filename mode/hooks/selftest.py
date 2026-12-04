@@ -96,7 +96,8 @@ HEAVY = "start of heavy work"
 check("plan mode is heavy work", "prompt", {"prompt": "Add a --dry-run flag to the importer.", "permission_mode": "plan"}, None, HEAVY)
 for kickoff in ["Investigate why the nightly import drops rows.", "Let's plan how we roll out the new importer.",
                 "Write up the outage for the team.", "Go deep on why reviews keep missing this.",
-                "Agreed /how /why /blueprint", "$research how other tools load rules"]:
+                "Agreed /how /why /research", "$research how other tools load rules",
+                "/pstack:how does the importer batch rows"]:
     check("heavy kickoff: " + kickoff, "prompt", {"prompt": kickoff}, None, HEAVY)
 for plain in ["Print the current git branch.", "Add a docstring to count_rows.", "Write a short README for the users folder.",
               "Merge it", "go", "Is this plan saved?", "Check ABC-1 as directed by /notes/design-bakeoff/brief.md"]:
@@ -199,7 +200,7 @@ check("commit", "pretool", sh("git commit -m 'fix: x' -- a.md"), FIX, "commit:")
 check("commit once per task", "pretool", sh("git commit -m 'fix: x' -- a.md"), FIX + [line("context", "[mode] commit: x")], "")
 check("shell script edit", "pretool", pre("Write", {"file_path": R + "/build.sh", "content": "echo hi"}), FIX, "shellcheck")
 check("python edit has no shell reminder", "pretool", pre("Write", {"file_path": R + "/a.py", "content": "x"}), FIX, "", "shellcheck")
-check("skill edit", "pretool", pre("Edit", {"file_path": R + "/skills/blueprint/SKILL.md", "old_string": "a", "new_string": "b"}), FIX, "writing-for-agents")
+check("skill edit", "pretool", pre("Edit", {"file_path": R + "/skills/explainer/SKILL.md", "old_string": "a", "new_string": "b"}), FIX, "writing-for-agents")
 check("agents file edit", "pretool", pre("Write", {"file_path": R + "/AGENTS.md", "content": "x"}), FIX, "writing-for-agents")
 check("skill sibling edit", "pretool", pre("Edit", {"file_path": os.path.join(SKILL_DIR, "kinds.md"), "old_string": "a", "new_string": "b"}), FIX, "writing-for-agents")
 check("plain doc edit is quiet", "pretool", pre("Write", {"file_path": R + "/docs/notes.md", "content": "x"}), FIX, "", "writing-for-agents")

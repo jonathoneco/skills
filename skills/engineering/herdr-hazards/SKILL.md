@@ -1,6 +1,6 @@
 ---
 name: herdr-hazards
-description: Herdr hazards, what goes wrong driving Herdr panes that the herdr skill does not cover. Read before sending text or keys to an agent pane, launching an agent in a pane, creating a worktree through Herdr, or checking on panes you orchestrate.
+description: Use when about to send text or keys to a Herdr agent pane, launch an agent in a pane, create a worktree through Herdr, or check on panes you orchestrate. Herdr hazards, what goes wrong driving Herdr panes that the herdr skill does not cover.
 ---
 
 # Herdr hazards
@@ -17,6 +17,7 @@ Claude Code's input box also shows grayed suggested prompts. They are inert: not
 
 - Send skills as their literal slash commands (`/implement ABC-1234`, `/code-review`, `/simplify`), never as prose that describes them. A paraphrase runs in the pane's main context or hits the skill's user-only guard. Codex takes the same skills as `$skill` (`$implement ABC-1234`), not `/skill`.
 - Send the text, then send `enter` as its own key press: `herdr pane send-keys <pane> enter`. `pane run` sends its own Enter, and a busy pane can drop it too, so a follow-up `enter` is the fix when text sits unsubmitted.
+- To queue a message for a working Codex pane, send the text, then `tab` ("tab to queue message"); it runs when the turn ends, while `enter` leaves it in the input box. To redirect the pane now, send `esc` first, then the text and `enter`. An idle Codex pane takes `enter`.
 - Send one line of text into an empty input line. `send-text` into a line that already holds text merges or truncates the message.
 - Send a message longer than one line inline: `herdr agent prompt <name> "$(cat <file>)"`. Claude Code and Codex both take the multi-line text whole. A backtick in the `$(cat …)` output stays text, while one typed inside the double-quoted string runs as a command. Prompt hooks read the prompt, so the brief goes in it.
 - Confirm submission by the input box being empty, or by the queued-messages banner or context growth. Text in the viewport proves nothing; scrollback echoes match too.
