@@ -72,7 +72,7 @@ The three repo sources are MIT licensed; the copies listed at the end keep their
 
 `skills/engineering/no-comments/references/comment-sicko.md` is pstack's `pstack/agents/comment-sicko.md` at `41e4009`, the subagent `no-comments` briefs; Cursor ran it as a custom agent type.
 
-Six of these rows are playbooks inside pstack's `poteto-mode` skill, not skills of their own: autonomous-run, eval, hillclimb, perf-issue, refactoring and trace-forensics. A playbook has no frontmatter, so theirs is this repo's. `skills/engineering/trace-forensics/SKILL.md` holds both of its playbooks: `trace-forensics.md`, then `runtime-forensics.md` as its `## Runtime forensics` section. `arena` and `swarm` leave out upstream's `disable-model-invocation: true`, since `rules/core.md` has agents load them by name; keep that when refreshing.
+Six of these rows are playbooks inside pstack's `poteto-mode` skill, not skills of their own: autonomous-run, eval, hillclimb, perf-issue, refactoring and trace-forensics. A playbook has no frontmatter, so theirs is this repo's. `skills/engineering/trace-forensics/SKILL.md` holds both of its playbooks: `trace-forensics.md`, then `runtime-forensics.md` as its `## Runtime forensics` section. `arena` and `swarm` leave out upstream's `disable-model-invocation: true`, since pstack's `poteto-mode` routes to them by name (fan-out, bakeoff); keep that when refreshing.
 
 `deslop` comes from Cursor's `cursor-team-kit` plugin, not pstack, so its licence is `licenses/cursor-team-kit.txt`; its frontmatter adds `license` and `metadata` naming that origin. It is kept here and not published.
 
