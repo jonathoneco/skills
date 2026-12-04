@@ -132,12 +132,12 @@ ROUTES = [
 # prompt hook treats plan mode, or any of these cues, as that moment and asks for every
 # principle the work could reach, not only the next step's. Starting one of the heavy
 # workflow skills counts too. Paths and links are stripped before matching, so a folder
-# named for a design doesn't count; a leading slash, as in /blueprint, is kept.
+# named for a design doesn't count; a leading slash, as in /research or /pstack:how, is kept.
 HEAVY = [r"\b(investigat\w*|deep[- ]?dive|go deep|audit\w*|research\w*|post-?mortem|retrospective|reflection|mining)\b",
          r"\b(plan|design|architect|spec out)\s+(how|what|which|the|a|an|our|out)\b",
          r"\b(write|draft|prepare|put together)\b.{0,30}\b(up|brief|proposal|rfc|report|memo|explainer|post|announcement)\b",
          r"\bfor (the|our|a|my) (team|teammates?|product|leadership|stakeholders|reviewers?|manager|customers?)\b",
-         r"(^|\s)[/$](blueprint|research|explainer|grilling|how|why|arena)\b"]
+         r"(^|\s)[/$]([a-z-]+:)?(research|explainer|grilling|how|why|arena)\b"]
 
 OPS = {
     "executor": {"every": False, "session": True,
@@ -145,12 +145,12 @@ OPS = {
     "helper": {"every": False,
                "builtin": "This session runs in Herdr: start this helper as a scratch agent, as the global agent rules "
                           "say, with the model and effort for its role word.",
-               "unnamed": "Name the model and effort for the helper's role word in this start command (global agent "
-                          "rules, Before you change things)."},
+               "unnamed": "Name the model and effort for the helper's role word in this start command (the role table "
+                          "the global agent rules point to)."},
     "outside-write": {"every": True,
                       "text": "This call writes to an outside system. Write only through the connector the project's "
                               "docs or skills name, after its approval steps, and only inside what the user asked for "
-                              "(global agent rules, Tools; this repo's AGENTS.md)."},
+                              "(global agent rules, Git; this repo's AGENTS.md)."},
     "merge": {"every": True,
               "text": "Merge on the user's word: go ahead only when the user said merge for this work, or for the PR "
                       "this one fixes after their review; otherwise "
@@ -175,8 +175,8 @@ OPS = {
                          "text": "this command backgrounds a process with & or disown, which runs untracked. Start a "
                                  "long-running process with the Bash tool's run_in_background instead."},
     "agent-doc": {"every": False,
-                  "text": "This edits a document agents read. Before the first edit, load the `writing-for-agents` "
-                          "skill and every `principle-*` skill this change could reach, and follow them in the edit "
+                  "text": "This edits a document agents read. Before the first edit, load Pocock's `writing-for-agents` "
+                          "and every `principle-*` skill this change could reach, and follow them in the edit "
                           "(working mode). In `~/src/skills`, run `scripts/check-skills` before committing."},
 }
 HELPER_TOOLS = ("Agent", "Task", "spawn_agent")

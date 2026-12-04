@@ -26,7 +26,7 @@ The shape follows pstack's statechart (`cursor/plugins`, `pstack/skills/statecha
 
 ## Dependencies and Chromium
 
-Dependencies install on first use into `${XDG_CACHE_HOME:-~/.cache}/explainer-kit/<hash of package.json>/`, never into this folder, because bots run skills from a clone that a sync loop owns. A change to `package.json` installs afresh; refresh `package-lock.json` with `npm install --package-lock-only`. The installer tries npm, then Deno.
+Dependencies install on first use into `${XDG_CACHE_HOME:-~/.cache}/explainer-kit/<hash of package.json>/`, never into this folder, because bots run skills from a read-only clone of this repo. A change to `package.json` installs afresh; refresh `package-lock.json` with `npm install --package-lock-only`. The installer tries npm, then Deno.
 
 `playwright-core` is pinned to the release whose Chromium build sits in the user's Playwright cache. Playwright looks for its browsers under `XDG_CACHE_HOME`, so when that variable moves, set `KIT_CHROMIUM` to a Chromium, such as `/usr/bin/chromium` or the build in `~/.cache/ms-playwright`. The launcher grants Deno sys access because Playwright reads the OS release to start Chromium.
 

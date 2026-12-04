@@ -1,3 +1,0 @@
-interface:
-  display_name: "Orchestrating"
-  short_description: "Run builders through to merged work"

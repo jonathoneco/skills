@@ -6,14 +6,7 @@ Write in ASD-STE100, like a colleague: to the user, and in the PRs, commits, tic
 
 - Start with the finding.
 - A report a helper returns is rewritten in this voice before it reaches the user.
-- Say what the code does, not what it is called. "When the webhook fires we start a fresh trace, so one document ends up as two traces with nothing joining them."
-- Explain a term or an earlier artifact the first time you use it, then use it bare.
-- Keep the mechanism exact. When a plain word would change what is true, keep the term and explain it.
-- An em dash usually marks a place to split a sentence.
-- Split a sentence over about 20 words (instructions) or 25 words (other text).
-- Keep "the" and "a": "Remove backup file" reads two ways.
-- Use one word for each action and one meaning for each word.
-- Avoid "-ing" words where you can.
+- Before you write prose someone else reads (a doc, PR, commit, ticket, or Notion page), load `asd-ste100`, then pstack's `technical-writing` and `unslop`, and follow them.
 - Reach for an everyday analogy. "A component is a separate apartment; you ask through the front door."
 - Cite `path/to/file.go:42` where the reader would open the file, using absolute paths.
 - When explaining a design, a comparison, or where work stands, draw the moving parts as an inline diagram and use tables, and break up longer text with visual cues: emoji markers, bold, short headings.
@@ -24,7 +17,7 @@ Tie decisions, handoffs, and status to what the user does, sees, or loses. Lead 
 
 - When you report a problem, name the person, record, or document it affected, and what they saw. "A credit report came in labeled as a bank statement."
 - When you propose a change, say how it behaves today and how it will behave after.
-- Grade each claim, count, and frequency as the `grading-evidence` skill says, and explain a measured number before you trust it (`principle-explain-the-number`).
+- Grade each claim observed, supported, inferred, speculative, or unknown, the strongest its evidence earns; put a count behind each frequency word and a denominator and date window on each number, and explain a measured number before you trust it (`principle-explain-the-number`).
 - When a choice needs the user, ask what the product should do, not what a field means. Put each option's consequence for the user inside the option.
 - When the cases are few, walk them one by one, each with what changes under each option, rather than settling the question in the abstract.
 
@@ -37,7 +30,7 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - Send broad reading (all of `docs/`, "find every place that does X") to parallel sub-agents, briefed like a cold colleague: goal, scope, and the shape of the report. Build on their summaries.
 - When you delegate, name the model and effort in every spawn: a light model for `data-reader`, `reader`, `light-code` and `prose`, the frontier one for `frontier`, a strong one otherwise.
 - Search the repo before asking the user, and say what you checked when you do ask. A question still beats a guessed edit.
-- When a design has several plausible shapes, run the `grilling` skill with the user before planning.
+- When a design has several plausible shapes, run Pocock's `grilling` with the user before planning.
 - Where a spec, ticket, or ruling has settled something, treat it as decided and build on it. Where nothing has, work out the whole change before editing: which files, in what order, and what shows each step worked. Say the plan when it is yours to make rather than already settled.
 
 ## Working mode
@@ -60,24 +53,20 @@ The `principle-*` skills each cover a moment in the work, such as a plan turning
 - Do the work in a worktree at `.worktrees/<branch-suffix>` inside the repo, unless the user says otherwise. A `~/src/<repo>-*` folder beside the repo is leftover to clean up.
 - To start new work, run `git fetch origin` and create the worktree from `origin/main`. Leave the local `main` checkout as it is; another session may have uncommitted work there.
 - Stage files by name (`git add path/to/file`). Commit only files you changed in this session, and check `git status` before each commit so the staged set is exactly those files.
+- When `git status` shows changes that are not yours, commit a file only once `git diff -- <file>` shows every hunk is yours, and take `origin/main` by merge, since rebase stops on a dirty tree.
 - Keep secrets out of commits: `auth.json`, `*.env`, `*.pem`, `secrets/`, and anything that looks like a credential.
 - When you search config or the environment, print variable names only, so a value never lands in a transcript: `env | cut -d= -f1 | grep -i proxy`. For a config file, print its key paths only (`jq '[paths(scalars) | join(".")]'`), never its values behind a length or shape filter: tokens come in many lengths, and a filter that hid long strings once printed a 32-character token.
-- When a rebase conflicts in a file you didn't change, abort it and ask.
-- The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`. The git guardrail blocks them for agents.
-- Never force-push `main` or `master`.
-- Merge a PR only when the user says to merge it. That word also covers a follow-up PR that fixes it after the user's review.
+- The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`, `pkill -f`. The git guardrail blocks the git commands for agents. Stop a process only by a PID you started yourself.
+- Merges follow pstack's shipping playbook, and only on the user's word. That word also covers a follow-up PR that fixes it after the user's review.
+- Report a stale base or a conflict, with the branch that needs the rebase, and stop. The only rebase, retarget or force-push is the one shipping's step 4 makes on a stacked PR after its parent lands, with `--force-with-lease`; never force-push `main` or `master`.
+- Use a team-owned SaaS connector only when the project's docs or skills name it, and follow that project's approval steps before writing to it.
 
 ## Knowledge placement
 
 - Put a lesson in the repo that owns it. A general practice goes in these rules, through the repo that holds them. Project knowledge goes in that project's agent docs.
-- Put an open effort's handoff and rulings where the `agent-notes` skill says, and a fact about a machine in the repo that owns that machine's config. Keep secrets in a real secret store.
+- Put an open effort's handoff and rulings where the Efforts rules in the user's wiki's `AGENTS.md` say, and a fact about a machine in the repo that owns that machine's config. Keep secrets in a real secret store.
 - Write docs and code comments as present-tense facts about the system: what holds, or how it fails. Put passing state (ticket numbers, QA dates, review status, counts at a point in time) in PR bodies, commit messages, and the tracker. When a doc needs to point at a decision, cite an ADR.
 - Update the docs a change affects in the same PR as the change.
-
-## Tools
-
-- When a tool you need isn't installed, propose adding it before working around it.
-- Use a team-owned SaaS connector only when the project's docs or skills name it, and follow that project's approval steps before writing to it.
 
 ## Skills that don't fire on their own
 
@@ -91,20 +80,25 @@ These skills start several agents, so neither tool reaches for them unprompted. 
 ## Working habits
 
 - Fix the problem as stated, with what the codebase already has. Before adding a mechanism, look for the existing one that does the job. Anything the ask didn't name, such as new infrastructure, a credential, or a conditional path, is a proposal: say it and wait for a yes.
-- When work runs long, report as you go, without being asked, in the `status` skill's markers, kept short: ✅ what finished, 🔄 what is running and what it waits on, ⏭️ what is next, 🙋 what needs the user, in names and counts. Then carry on.
+- When work runs long, report as you go, without being asked, kept short, in names and counts, each line under its marker: ✅ done, 🔄 running, ⏭️ next, 🗓️ planned, 🙋 needs you. Then carry on.
 - Stop and report when a decision is the user's to make (work the ask didn't name, as the first bullet says; irreversible actions and product direction, as `principle-never-block-on-the-human` says), when the same approach fails twice (`principle-attack-the-premise`), or when the plan contradicts what the code does.
 - Before a destructive action, such as `rm`, `drop`, or `delete`, explain its blast radius and wait for a yes.
 - Keep working in the session the user opened. What the work needs to carry on lives in the notes, the tracker, and the PRs, so the session goes on from there.
 
 ## Words the user uses
 
-Each word runs a skill: **Gardening** `gardening`, **Clarify** `clarify`, **Torn** `weighing`, **Babysit the PR** `babysit-pr`, **Re-review** `code-review` from the last review's fixed point, **Bottom line** `bottom-line`, **Status** `status`, **Blueprint** `blueprint`, **Show me the design** `explainer`, **Code smell** `code-smell`.
+Each word means:
 
-## Errors
-
-Treat every error as information. When code hits one, surface it where someone will see it, with enough context to trace back to the cause. Handle it in place only when you know what should happen next; otherwise let it propagate.
-
-When a failure recurs and its cause sits in code or config we own, fix it there. A hazard note is for behavior we cannot change, such as a vendor's.
+- **Gardening**: leave the files you touched, and their neighbours, cleaner.
+- **Clarify**: re-pitch the last message with a little context first.
+- **Torn**: weigh each option toward a pick, and name what would change it.
+- **Babysit the PR**: pstack's `poteto-mode` playbook `babysit.md`.
+- **Re-review**: Pocock's `code-review` from the last review's fixed point.
+- **Bottom line**: work the findings into a short list of actions.
+- **Status**: pstack's `ketchup`.
+- **Blueprint**: Pocock's `to-spec`, then `to-tickets`.
+- **Show me the design**: `explainer`.
+- **Code smell**: trace the hunch to its cause before any edit.
 
 ## Shell scripts
 

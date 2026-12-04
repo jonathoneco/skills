@@ -7,7 +7,7 @@ description: "Use for \"automate me\", \"create/update/refresh my -mode skill\",
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
-This skill orchestrates three others: an inline mining pass (see step 1), the **writing-for-agents** skill (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
+This skill orchestrates three others: an inline mining pass (see step 1), Pocock's `writing-for-agents` (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
 
 ## Flow
 
@@ -61,7 +61,7 @@ Group the combined signals into sections. Common ones (use only what applies):
 
 ### 4. Draft the skill
 
-Author the skill as the **writing-for-agents** skill says. Placement:
+Author the skill as Pocock's `writing-for-agents` says. Placement:
 
 - Path: preserve an existing mode skill's category. For a new mode, use `.claude/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.claude/skills/<handle>-mode/SKILL.md` in the project (`.agents/skills/` for Codex), or `~/.claude/skills/<handle>-mode/` if the user prefers a personal skill.
 - Handle: the user's first name or chosen identifier.
@@ -71,7 +71,7 @@ Author the skill as the **writing-for-agents** skill says. Placement:
 
 ### 5. Iterate on prose
 
-Apply the **unslop** skill and the **writing-for-agents** skill to every line.
+Apply the **unslop** skill and Pocock's `writing-for-agents` to every line.
 
 Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly. A mode skill is not a manual.
 
@@ -96,6 +96,6 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 ## When not to use
 
-- User wants a task-specific skill (not working conventions): the **writing-for-agents** skill alone, no mining required.
+- User wants a task-specific skill (not working conventions): Pocock's `writing-for-agents` alone, no mining required.
 - User wants to capture one narrow workflow (e.g. "how I write commit messages"). That's a regular skill, not a mode skill.
 

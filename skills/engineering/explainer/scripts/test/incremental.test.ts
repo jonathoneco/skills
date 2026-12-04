@@ -53,9 +53,12 @@ test("incremental: a deleted output is rebuilt even when its hash holds", async 
   assert.deepEqual(await again(), ["how"]);
 });
 
-test("render: with no --out, output goes to agent-runs/<effort>/out, outside the synced notes", () => {
+test("render: with no --out, output goes to agent-runs/<effort>/out, outside the wiki and the worktree", () => {
   const home = os.homedir();
-  assert.equal(parseArgs([`${home}/.local/state/agent-notes/f6-docs/explainer`, "--to", "page"]).out, `${home}/.local/state/agent-runs/f6-docs/out`);
+  const want = `${home}/.local/state/agent-runs/f6-docs/out`;
+  assert.equal(parseArgs([`${home}/work/f6-docs/explainer`, "--to", "page"]).out, want);
+  assert.equal(parseArgs([`${home}/knowledge/raw/efforts/f6-docs/explainer`, "--to", "page"]).out, want);
+  assert.equal(parseArgs([`${home}/knowledge/raw/f6-docs/explainer`, "--to", "page"]).out, want);
   assert.equal(parseArgs(["/srv/suites/lunch", "--to", "page"]).out, `${home}/.local/state/agent-runs/lunch/out`);
 });
 

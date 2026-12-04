@@ -1,6 +1,6 @@
 ---
 name: diagrams
-description: Choose and draw the diagrams a problem needs, each with the question it answers, its type, and its level. Use before drawing any diagram, in a reply, a doc, or a page, and when deciding which views a design or its docs need. Charts of numbers go to dataviz.
+description: Use when about to draw any diagram, in a reply, a doc, or a page, and when deciding which views a design or its docs need. Choose and draw the diagrams a problem needs, each with the question it answers, its type, and its level. Charts of numbers go to dataviz.
 ---
 
 # Diagrams
@@ -85,4 +85,3 @@ For one sketch inside a reply, the question is the thing you are about to explai
 ## Reference
 
 - [types.md](types.md) has one entry per row: what each source says, and the pick where sources disagree. Open a row's entry when its last cell needs its reason, or when two rows seem to fit.
-- [basis.md](basis.md) has the source of each rule in the steps. Open it before you change this skill, or when the user asks why a rule holds.

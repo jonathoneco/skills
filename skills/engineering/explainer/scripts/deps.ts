@@ -1,5 +1,5 @@
-// The kit's npm dependencies live in a cache outside the skill folder, because bots run skills from a clone that a
-// sync loop owns. The cache folder is keyed by the hash of package.json, so a dependency change installs afresh.
+// The kit's npm dependencies live in a cache outside the skill folder, because bots run skills from a read-only
+// clone of this repo. The cache folder is keyed by the hash of package.json, so a dependency change installs afresh.
 // The first run fills it from the network; every later run only reads it.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";

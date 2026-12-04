@@ -1,6 +1,6 @@
 ---
 name: eval
-description: Eval, a blinded experiment that runs candidates on an organic prompt and judges them against a rubric the candidates never see. Use when comparing two variants of a skill, prompt, or rubric, when checking whether a changed skill or prompt makes agents behave differently, and when the user says eval.
+description: Use when comparing two variants of a skill, prompt, or rubric, when checking whether a changed skill or prompt makes agents behave differently, and when the user says eval. Eval, a blinded experiment that runs candidates on an organic prompt and judges them against a rubric the candidates never see.
 ---
 
 # Eval
@@ -22,11 +22,11 @@ description: Eval, a blinded experiment that runs candidates on an organic promp
 1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
 3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates** on different models as the **arena** skill starts its runners. Each works in its own sanitized dir. Same prompt to each.
-5. **Spawn one blinded judge** on a different model family as the **arena** skill's cross-judge runs.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript: find it as the `recall` skill's `transcripts.md` says, where a file belongs to the candidate when its first line's `"cwd"` is the candidate's sanitized dir. Read only those files. Other projects' folders hold private chats from unrelated work. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
+4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's role word for the job.
+5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
+6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript, found for its sanitized dir as the `recall` skill's `transcripts.md` says. Do not read other projects' transcripts. That crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
 
 **Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
 
-Adapted from pstack's eval playbook (MIT, Lauren Tan).
+From pstack's eval playbook in poteto-mode (MIT, Lauren Tan).

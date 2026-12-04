@@ -4,7 +4,7 @@ Every page is built with the kit in [scripts/](scripts/): you write the suite's 
 
 ## Commands
 
-The command is the skill's `scripts/render`, named `render` below. It writes into `~/.local/state/agent-runs/<effort>/out/`, one folder per target, where `<effort>` is the folder under `agent-notes/` that holds the suite; `out` below means that folder. The renders stay out of the synced notes; `--out <dir>` moves them.
+The command is the skill's `scripts/render`, named `render` below. It writes into `~/.local/state/agent-runs/<effort>/out/`, one folder per target, where `<effort>` is the folder after the last `work/` in the suite's path, else after `raw/efforts/`, else after `raw/`, else the suite folder's own name; `out` below means that folder. The renders stay out of the synced wiki and the suite's worktree; `--out <dir>` moves them.
 
 1. Write the suite's sources (Sources below) in the build folder, the design plan's values in `suite.yaml`.
 2. `render <suite> --to page` writes `out/page/<page>.html` and its `<page>.context.md`. It fails when a source cites an id that `calls.yaml`, `facts.yaml` or `figures/` lacks, and when a page is over 8 MiB once JSON-escaped, the explainer's page budget.
@@ -22,7 +22,7 @@ A suite folder holds, for a working example see [scripts/examples/lunch-orders/]
 - `pages/<id>.html`: the page's body in free HTML with marked blocks. The first page is the hub.
 - `pages/<id>.context.md`: the page's agent context.
 - `calls.yaml`: each call's `id`, `label`, `question`, `small`, `options`, `pick`, `state` (`open`, `waiting` with `waits_on`, or `settled` with `ruling`), and `supersedes`.
-- `facts.yaml`: each fact's `id`, `value`, `source` and `grade`, the grade from the `grading-evidence` skill.
+- `facts.yaml`: each fact's `id`, `value`, `source` and `grade`, the grade one of the five in SKILL.md's step 2.
 - `figures/<id>/`: `meta.yaml` and one drawing, as [figures.md](figures.md) says; `figures/figures.css` holds the suite's drawing styles.
 
 Text in the YAML files is inline HTML. The marked blocks and the classes a page can use are in [scripts/components/README.md](scripts/components/README.md).

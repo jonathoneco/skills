@@ -60,7 +60,7 @@ c)
 esac
 if [ "$arm" = with ]; then
   mkdir -p .claude/skills/resolving-merge-conflicts
-  cp "$HOME/src/skills/skills/engineering/resolving-merge-conflicts/SKILL.md" .claude/skills/resolving-merge-conflicts/
+  cp "$HOME/src/skills/.agents/skills/resolving-merge-conflicts/SKILL.md" .claude/skills/resolving-merge-conflicts/
 fi
 printf '.claude/\n' >> .git/info/exclude
 git status --short
