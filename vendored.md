@@ -87,3 +87,7 @@ These are upstream's text, copied in rather than pinned in `skills-lock.json`, a
 | notion-cli | makenotion/skills |
 | asd-ste100 | plannotator/write-better, `skills/<name>/` at `8f0ed39`; MIT (`LICENSE`) |
 | guided-review | plannotator/guides, `skills/guided-review/` at `3fc8c84`; no licence file |
+
+## Third-party code inside the user's skills
+
+`posthog-replay-watch`'s `scripts/vendor/rrweb.min.js` and `scripts/vendor/rrweb.min.css` are `dist/rrweb.min.js` and `dist/rrweb.min.css` from npm `rrweb@2.0.0-alpha.4` (rrweb-io/rrweb), byte for byte. rrweb is MIT licensed; its licence text is kept word for word in [`licenses/rrweb.txt`](./licenses/rrweb.txt). To refresh, swap both files for one release's pair and update the version here.

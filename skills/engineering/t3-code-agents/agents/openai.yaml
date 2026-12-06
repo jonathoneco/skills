@@ -1,0 +1,3 @@
+interface:
+  display_name: "T3 Code agents"
+  short_description: "Start, watch and report on T3 Code agent threads"

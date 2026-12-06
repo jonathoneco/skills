@@ -1,0 +1,3 @@
+interface:
+  display_name: "T3 Code"
+  short_description: "Operate the user's T3 Code servers and conversations"

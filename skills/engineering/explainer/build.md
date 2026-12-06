@@ -4,7 +4,7 @@ Every page is built with the kit in [scripts/](scripts/): you write the suite's 
 
 ## Commands
 
-The command is the skill's `scripts/render`, named `render` below. It writes into `~/.local/state/agent-runs/<effort>/out/`, one folder per target, where `<effort>` is the folder after the last `work/` in the suite's path, else after `raw/efforts/`, else after `raw/`, else the suite folder's own name; `out` below means that folder. The renders stay out of the synced wiki and the suite's worktree; `--out <dir>` moves them.
+The command is the skill's `scripts/render`, named `render` below. It writes into `explainer/<effort>/out/` in the OS temp folder, one folder per target, where `<effort>` is the folder after the last `work/` in the suite's path, else after `raw/efforts/`, else after `raw/`, else the suite folder's own name; `out` below means that folder. The renders stay out of the synced wiki and the suite's worktree, and a rebuild starts cold once the OS clears them; `--out <dir>` keeps them.
 
 1. Write the suite's sources (Sources below) in the build folder, the design plan's values in `suite.yaml`.
 2. `render <suite> --to page` writes `out/page/<page>.html` and its `<page>.context.md`. It fails when a source cites an id that `calls.yaml`, `facts.yaml` or `figures/` lacks, and when a page is over 8 MiB once JSON-escaped, the explainer's page budget.
