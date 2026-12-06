@@ -53,13 +53,13 @@ test("incremental: a deleted output is rebuilt even when its hash holds", async 
   assert.deepEqual(await again(), ["how"]);
 });
 
-test("render: with no --out, output goes to agent-runs/<effort>/out, outside the wiki and the worktree", () => {
+test("render: with no --out, output goes to explainer/<effort>/out in the OS temp folder, outside the wiki and the worktree", () => {
   const home = os.homedir();
-  const want = `${home}/.local/state/agent-runs/f6-docs/out`;
+  const want = path.join(os.tmpdir(), "explainer", "f6-docs", "out");
   assert.equal(parseArgs([`${home}/work/f6-docs/explainer`, "--to", "page"]).out, want);
   assert.equal(parseArgs([`${home}/knowledge/raw/efforts/f6-docs/explainer`, "--to", "page"]).out, want);
   assert.equal(parseArgs([`${home}/knowledge/raw/f6-docs/explainer`, "--to", "page"]).out, want);
-  assert.equal(parseArgs(["/srv/suites/lunch", "--to", "page"]).out, `${home}/.local/state/agent-runs/lunch/out`);
+  assert.equal(parseArgs(["/srv/suites/lunch", "--to", "page"]).out, path.join(os.tmpdir(), "explainer", "lunch", "out"));
 });
 
 test("incremental: an --only run keeps every page in cold.md and in notion's pages.json", async () => {

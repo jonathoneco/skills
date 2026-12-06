@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Print the live toolkit table from Executor's API, or write it into the user's facts.
+
+Usage: executor-toolkits            print the table
+       executor-toolkits --write    replace the table between the markers in the one file under facts/
+                                    that holds them (facts/ sits at the root of the home repo that
+                                    holds this skill's real folder)
+
+Reads the Executor CLI's login from ~/.executor/server-connections.json and never prints it.
+Each row lists a toolkit's ID, its connections, and how many policies of each action it holds.
+"""
+import collections
+import json
+import pathlib
+import sys
+import urllib.request
+
+BEGIN, END = "<!-- toolkits:begin (scripts/executor-toolkits --write) -->", "<!-- toolkits:end -->"
+FACTS = pathlib.Path(__file__).resolve().parents[4] / "facts"
+
+
+def items(data):
+    return data if isinstance(data, list) else next((v for v in data.values() if isinstance(v, list)), [])
+
+
+def main():
+    write = sys.argv[1:] == ["--write"]
+    if sys.argv[1:] not in ([], ["--write"]):
+        sys.exit("usage: executor-toolkits [--write]")
+    if write and not FACTS.is_dir():
+        sys.exit(f"executor-toolkits: no facts folder at {FACTS}: this skill's folder must sit in a home repo's .agents/skills/")
+    conf = json.loads((pathlib.Path.home() / ".executor/server-connections.json").read_text())
+    connection = next((p for p in conf["profiles"] if p.get("name") == conf.get("defaultProfile")), conf["profiles"][0])["connection"]
+    base, token = connection["apiBaseUrl"].rstrip("/"), connection["auth"]["accessToken"]
+
+    def get(path):
+        request = urllib.request.Request(base + path, headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+
+    rows = ["| Toolkit | ID (for REST routes) | Connections | Policies |", "|---|---|---|---|"]
+    for toolkit in sorted(items(get("/toolkits")), key=lambda t: t["slug"]):
+        patterns = sorted(c["pattern"].removesuffix(".*") for c in items(get(f"/toolkits/{toolkit['id']}/connections")))
+        actions = collections.Counter(p["action"] for p in items(get(f"/toolkits/{toolkit['id']}/policies")))
+        policy = ", ".join(f"{actions[a]} {a}" for a in ("approve", "require_approval", "block") if actions[a]) or "none"
+        rows.append(f"| `{toolkit['slug']}` | `{toolkit['id']}` | {', '.join(f'`{p}`' for p in patterns) or 'none'} | {policy} |")
+    table = "\n".join(rows)
+    if not write:
+        print(table)
+        return
+    docs = [(p, t) for p in sorted(FACTS.rglob("*.md")) if BEGIN in (t := p.read_text())]
+    if len(docs) != 1:
+        sys.exit(f"executor-toolkits: {len(docs)} files under {FACTS} hold {BEGIN}; put the two markers in exactly one file, the one that holds the user's Toolkits record")
+    doc, text = docs[0]
+    if text.count(BEGIN) != 1 or text.count(END) != 1:
+        sys.exit(f"executor-toolkits: {doc} needs exactly one {BEGIN} and one {END}")
+    head, rest = text.split(BEGIN)
+    doc.write_text(f"{head}{BEGIN}\n{table}\n{END}{rest.split(END, 1)[1]}")
+    print(f"wrote {len(rows) - 2} toolkits into {doc}")
+
+
+if __name__ == "__main__":
+    main()

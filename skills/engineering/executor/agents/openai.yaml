@@ -1,0 +1,3 @@
+interface:
+  display_name: "Executor"
+  short_description: "Executor's clients, connections, deployment, and policies"

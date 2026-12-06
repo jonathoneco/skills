@@ -1,0 +1,9 @@
+# Landing an agent's PR
+
+Use when a thread's work ends in a pull request. Landing needs ssh, `git` and `gh` on the machine.
+
+1. **Review.** Have a judge helper read the diff against the brief and the user's rulings, then put each finding in one bucket with its reason: fix, repair (one wrong record), call (the user rules on it), noted (valid, not now), or dismissed (wrong, or changes nothing). A finding on security, privacy, auth, billing, data retention, migrations, or concurrency is a fix or a call, never noted or dismissed. A finding that would enforce an existing rule first gets its reason found, as the facts file's § T3 Code agents, **Reviewing a thread's PR**, says. Fixes inside the ask go back to the same thread in one `t3_thread_send`: each fix with its file and line and the change, plus "one more commit, rerun the gates from a fresh clone, update the PR body". Calls go to the user.
+2. **Hold a fix the user reopens.** Send "hold fix N; if it is already in, keep it as its own commit", so it can be reverted alone, and send the ruling as a new fix when they decide.
+3. **Prove the head yourself** before merging: the repo's checks and the change's own tests from a fresh clone at the PR head, on every runtime the brief names. A failure caused by your own setup (a moved cache, a missing env var) gets a rerun without it, and is reported as yours.
+4. **Merge** on the user's word with `gh pr merge <n> --squash --match-head-commit <sha>`, passing the full 40-character sha (`git rev-parse origin/<branch>`): a short sha fails as not a `GitObjectID`. Pull the main checkout afterwards.
+5. **Clean up** on the user's yes. After a squash merge `git branch -d` refuses the branch, so first check `git diff origin/<branch> <merge-commit>` is empty, then `git worktree remove <worktree>`, `git branch -D <branch>` and `git push origin --delete <branch>`. Undo is `git branch <branch> <merge-commit>`.

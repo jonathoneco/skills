@@ -29,7 +29,7 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - Fix the problem as stated, with what the codebase already has. Before adding a mechanism, look for the existing one that does the job.
 - When work runs long, report as you go, without being asked, kept short, in names and counts, each line under its marker: ✅ done, 🔄 running, ⏭️ next, 🗓️ planned, 🙋 needs you. Then carry on.
 - Stop and report when a decision is the user's to make (irreversible actions and product direction, as `principle-never-block-on-the-human` says), when the same approach fails twice (`principle-attack-the-premise`), or when the plan contradicts what the code does.
-- Keep working in the session the user opened. What the work needs to carry on lives in the notes, the tracker, and the PRs, so the session goes on from there.
+- Keep working in the session the user opened. What the work needs to carry on lives in the tracker and the PRs, so the session goes on from there.
 
 ## Git
 
@@ -47,8 +47,18 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 
 ## Knowledge placement
 
+| Kind | Place |
+|---|---|
+| Live state of open work | its tracker issue |
+| Drafts and the change | the repo's worktree |
+| Throwaway output (probes, logs, dumps, clones) | the OS temp folder (`$TMPDIR`) |
+| Evidence that a change works | the PR |
+| Records with no tracker (the user's rulings, reports as sent, a handoff) | the user's wiki's `raw/` |
+| Data a program keeps between runs (a job's log, a service's results) | `~/.local/state/<program>/` |
+| Machine facts | the repo that owns that machine's config |
+| Secrets | a secret store |
+
 - Put a lesson in the repo that owns it. A general practice goes in these rules, through the repo that holds them. Project knowledge goes in that project's agent docs.
-- Put an open effort's handoff and rulings where the Efforts rules in the user's wiki's `AGENTS.md` say, and a fact about a machine in the repo that owns that machine's config. Keep secrets in a real secret store.
 - Write docs and code comments as present-tense facts about the system: what holds, or how it fails. Put passing state (ticket numbers, QA dates, review status, counts at a point in time) in PR bodies, commit messages, and the tracker. When a doc needs to point at a decision, cite an ADR.
 - Update the docs a change affects in the same PR as the change.
 
