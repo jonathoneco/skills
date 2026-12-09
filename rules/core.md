@@ -42,19 +42,21 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - When you search config or the environment, print variable names only, so a value never lands in a transcript: `env | cut -d= -f1 | grep -i proxy`. For a config file, print its key paths only (`jq '[paths(scalars) | join(".")]'`), never its values behind a length or shape filter: tokens come in many lengths, and a filter that hid long strings once printed a 32-character token.
 - The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`, `pkill -f`. The git guardrail blocks the git commands for agents. Stop a process only by a PID you started yourself.
 - Merges follow pstack's shipping playbook, and only on the user's word. That word also covers a follow-up PR that fixes it after the user's review.
-- Report a stale base or a conflict, with the branch that needs the rebase, and stop. The only rebase, retarget or force-push is the one shipping's step 4 makes on a stacked PR after its parent lands, with `--force-with-lease`; never force-push `main` or `master`.
+- Keep your branch current with its base, then carry on: merge the base into it, or rebase when the branch is yours and unpushed, or when shipping's step 4 moves a stacked PR after its parent lands. Catching up changes only your branch and can be undone, so it needs no one's word, unlike a merge into trunk. Stop and report, naming the branch, only for a conflict in your own edits that you cannot resolve with confidence, or when catching up would rewrite commits someone else pushed, since their copy would diverge. Force-push only a branch you created, with `--force-with-lease`; `main` and `master` are never force-pushed.
 - Use a team-owned SaaS connector only when the project's docs or skills name it, and follow that project's approval steps before writing to it.
 
 ## Knowledge placement
 
 | Kind | Place |
 |---|---|
-| Live state of open work | its tracker issue |
+| Status, decisions, links and handoffs for open work (never files) | its tracker issue |
 | Drafts and the change | the repo's worktree |
 | Throwaway output (probes, logs, dumps, clones) | the OS temp folder (`$TMPDIR`) |
 | Evidence that a change works | the PR |
-| Records with no tracker (the user's rulings, reports as sent, a handoff) | the user's wiki's `raw/` |
-| Data a program keeps between runs (a job's log, a service's results) | `~/.local/state/<program>/` |
+| Finished records (the user's rulings, reports as sent) | the user's wiki's `raw/`, linked from the tracker |
+| Facts about the user and the world | the user's wiki's pages |
+| A bot's files that change as it works (a ledger, a plan in progress) | the user's wiki's `live/<bot>/` |
+| Data a program (not an agent) keeps between runs (a job's log, a service's results) | `~/.local/state/<program>/` |
 | Machine facts | the repo that owns that machine's config |
 | Secrets | a secret store |
 
@@ -76,6 +78,11 @@ Each word means:
 - **Blueprint**: Pocock's `to-spec`, then `to-tickets`.
 - **Show me the design**: `explainer`.
 - **Code smell**: trace the hunch to its cause before any edit.
+
+## Code
+
+- Put imports at the top of the module. Import inside a function body, a type annotation, or an interface field only to break a circular dependency, and say so in a comment.
+- In TypeScript, end a `switch` over a union or an enum with a `default` that assigns the value to a `never` variable, so a new variant fails the build until it is handled.
 
 ## Shell scripts
 

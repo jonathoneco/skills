@@ -20,7 +20,7 @@ Use when the user asks what runs in their Herdr sessions, or before they move th
 - One table row per effort: owner pane, PR states, and where it stands.
 - **Left open by each agent**: one line per question an agent's last message asks, oldest first with its age, as context for the pickup.
 - **Could get lost**: vanished panes, uncommitted work that exists only in a worktree, uncommitted files in a shared main checkout, rows a build left on a dev deployment, and workspaces that are safe to close.
-- Write the full inventory to `~/work/herdr-inventory-<date>.md` and copy the raw snapshots and digests beside it, because scratch is pruned after 24 hours. Give both paths.
+- Write the full inventory to the user's wiki as `raw/t3-code/<date>-herdr-inventory.md` (`rules/core.md` § Knowledge placement); the raw snapshots and digests stay in scratch. Give the path.
 
 ## Pitfalls
 
