@@ -13,17 +13,29 @@ The three repo sources are MIT licensed; the copies listed at the end keep their
 | benchmark-checklist | `skills/engineering/benchmark-checklist` | cursor/plugins | `pstack/skills/benchmark-checklist` | `41e4009` |
 | blast-radius | `skills/engineering/blast-radius` | cursor/plugins | `pstack/skills/blast-radius` | `41e4009` |
 | bro | `skills/reasoning/bro` | cursor/plugins | `pstack/skills/bro` | `41e4009` |
+| check-compiler-errors | `.agents/skills/check-compiler-errors` | cursor/plugins | `cursor-team-kit/skills/check-compiler-errors` | `ab87fbc` |
+| ci-watcher (subagent) | `subagents/claude/ci-watcher.md`, `subagents/codex/ci-watcher.toml` | cursor/plugins | `cursor-team-kit/agents/ci-watcher.md` | `ab87fbc` |
+| control-cli | `.agents/skills/control-cli` | cursor/plugins | `cursor-team-kit/skills/control-cli` | `ab87fbc` |
+| control-ui | `.agents/skills/control-ui` | cursor/plugins | `cursor-team-kit/skills/control-ui` | `ab87fbc` |
 | correct | `skills/engineering/correct` | cursor/plugins | `pstack/skills/correct` | `41e4009` |
 | create-verification-skill | `skills/engineering/create-verification-skill` | cursor/plugins | `pstack/skills/create-verification-skill` | `41e4009` |
+| ctk-weekly-review | `.agents/skills/ctk-weekly-review` | cursor/plugins | `cursor-team-kit/skills/weekly-review` | `ab87fbc` |
 | dataviz | `skills/engineering/dataviz` | Claude Code (bundled skill) | `dataviz` | `2.1.312` |
-| deslop | `.agents/skills/deslop` | cursor/plugins | `cursor-team-kit/skills/deslop` | `43fc4fd` |
+| deslop | `.agents/skills/deslop` | cursor/plugins | `cursor-team-kit/skills/deslop` | `ab87fbc` |
 | eval | `skills/reasoning/eval` | cursor/plugins | `pstack/skills/poteto-mode/playbooks/eval.md` | `41e4009` |
 | figure-it-out | `skills/reasoning/figure-it-out` | cursor/plugins | `pstack/skills/figure-it-out` | `41e4009` |
+| fix-ci | `.agents/skills/fix-ci` | cursor/plugins | `cursor-team-kit/skills/fix-ci` | `ab87fbc` |
+| fix-merge-conflicts | `.agents/skills/fix-merge-conflicts` | cursor/plugins | `cursor-team-kit/skills/fix-merge-conflicts` | `ab87fbc` |
+| get-pr-comments | `.agents/skills/get-pr-comments` | cursor/plugins | `cursor-team-kit/skills/get-pr-comments` | `ab87fbc` |
 | hillclimb | `skills/reasoning/hillclimb` | cursor/plugins | `pstack/skills/poteto-mode/playbooks/hillclimb.md` | `41e4009` |
 | interrogate | `skills/reasoning/interrogate` | cursor/plugins | `pstack/skills/interrogate` | `41e4009` |
 | loop-me | `skills/reasoning/loop-me` | mattpocock/skills | `skills/in-progress/loop-me` | `6f7f783` |
+| loop-on-ci | `.agents/skills/loop-on-ci` | cursor/plugins | `cursor-team-kit/skills/loop-on-ci` | `ab87fbc` |
 | maintain-verification-skill | `skills/engineering/maintain-verification-skill` | cursor/plugins | `pstack/skills/maintain-verification-skill` | `41e4009` |
+| make-pr-easy-to-review | `.agents/skills/make-pr-easy-to-review` | cursor/plugins | `cursor-team-kit/skills/make-pr-easy-to-review` | `ab87fbc` |
+| new-branch-and-pr | `.agents/skills/new-branch-and-pr` | cursor/plugins | `cursor-team-kit/skills/new-branch-and-pr` | `ab87fbc` |
 | no-comments | `skills/engineering/no-comments` | cursor/plugins | `pstack/skills/no-comments` | `41e4009` |
+| no-inline-imports (rule) | `rules/core.md` § Code | cursor/plugins | `cursor-team-kit/rules/no-inline-imports.mdc` | `ab87fbc` |
 | perf-issue | `skills/engineering/perf-issue` | cursor/plugins | `pstack/skills/poteto-mode/playbooks/perf-issue.md` | `41e4009` |
 | ponytail | `skills/engineering/ponytail` | DietrichGebert/ponytail | `skills/ponytail` | `ebd8654` |
 | ponytail-audit | `skills/engineering/ponytail-audit` | DietrichGebert/ponytail | `skills/ponytail-audit` | `ebd8654` |
@@ -31,6 +43,7 @@ The three repo sources are MIT licensed; the copies listed at the end keep their
 | ponytail-gain | `skills/engineering/ponytail-gain` | DietrichGebert/ponytail | `skills/ponytail-gain` | `ebd8654` |
 | ponytail-help | `skills/engineering/ponytail-help` | DietrichGebert/ponytail | `skills/ponytail-help` | `ebd8654` |
 | ponytail-review | `skills/engineering/ponytail-review` | DietrichGebert/ponytail | `skills/ponytail-review` | `ebd8654` |
+| pr-review-canvas | `.agents/skills/pr-review-canvas` | cursor/plugins | `cursor-team-kit/skills/pr-review-canvas` | `ab87fbc` |
 | principle-attack-the-premise | `skills/reasoning/principle-attack-the-premise` | cursor/plugins | `pstack/skills/principle-attack-the-premise` | `41e4009` |
 | principle-boundary-discipline | `skills/reasoning/principle-boundary-discipline` | cursor/plugins | `pstack/skills/principle-boundary-discipline` | `41e4009` |
 | principle-build-the-lever | `skills/reasoning/principle-build-the-lever` | cursor/plugins | `pstack/skills/principle-build-the-lever` | `41e4009` |
@@ -58,14 +71,22 @@ The three repo sources are MIT licensed; the copies listed at the end keep their
 | recall | `skills/knowledge/recall` | cursor/plugins | `pstack/skills/recall` | `2f87c85` |
 | refactoring | `skills/engineering/refactoring` | cursor/plugins | `pstack/skills/poteto-mode/playbooks/refactoring.md` | `41e4009` |
 | reflect | `skills/knowledge/reflect` | cursor/plugins | `pstack/skills/reflect` | `41e4009` |
+| review-and-ship | `.agents/skills/review-and-ship` | cursor/plugins | `cursor-team-kit/skills/review-and-ship` | `ab87fbc` |
+| run-smoke-tests | `.agents/skills/run-smoke-tests` | cursor/plugins | `cursor-team-kit/skills/run-smoke-tests` | `ab87fbc` |
 | show-me-your-work | `skills/reasoning/show-me-your-work` | cursor/plugins | `pstack/skills/show-me-your-work` | `41e4009` |
 | simplify | `skills/engineering/simplify` | Claude Code (built-in command) | `simplify` | `2.1.317` |
 | swarm | `skills/reasoning/swarm` | cursor/plugins | `pstack/skills/swarm` | `41e4009` |
 | technical-writing | `skills/knowledge/technical-writing` | cursor/plugins | `pstack/skills/technical-writing` | `41e4009` |
+| thermo-nuclear-code-quality-review | `.agents/skills/thermo-nuclear-code-quality-review` | cursor/plugins | `cursor-team-kit/skills/thermo-nuclear-code-quality-review` | `ab87fbc` |
+| thermo-nuclear-code-quality-review (subagent) | `subagents/claude/thermo-nuclear-code-quality-review.md`, `subagents/codex/thermo-nuclear-code-quality-review.toml` | cursor/plugins | `cursor-team-kit/agents/thermo-nuclear-code-quality-review.md` | `ab87fbc` |
 | trace-forensics | `skills/engineering/trace-forensics` | cursor/plugins | `pstack/skills/poteto-mode/playbooks/trace-forensics.md`, `pstack/skills/poteto-mode/playbooks/runtime-forensics.md` | `41e4009` |
 | typescript-best-practices | `skills/engineering/typescript-best-practices` | cursor/plugins | `pstack/skills/typescript-best-practices` | `41e4009` |
+| typescript-exhaustive-switch (rule) | `skills/engineering/typescript-best-practices` (Exhaustiveness row) | cursor/plugins | `cursor-team-kit/rules/typescript-exhaustive-switch.mdc` | `ab87fbc` |
 | unslop | `skills/knowledge/unslop` | cursor/plugins | `pstack/skills/unslop` | `41e4009` |
+| verify-this | `.agents/skills/verify-this` | cursor/plugins | `cursor-team-kit/skills/verify-this` | `ab87fbc` |
+| what-did-i-get-done | `.agents/skills/what-did-i-get-done` | cursor/plugins | `cursor-team-kit/skills/what-did-i-get-done` | `ab87fbc` |
 | why | `skills/engineering/why` | cursor/plugins | `pstack/skills/why` | `41e4009` |
+| workflow-from-chats | `.agents/skills/workflow-from-chats` | cursor/plugins | `cursor-team-kit/skills/workflow-from-chats` | `ab87fbc` |
 | writing-beats | `skills/knowledge/writing-beats` | mattpocock/skills | `skills/in-progress/writing-beats` | `6f7f783` |
 | writing-fragments | `skills/knowledge/writing-fragments` | mattpocock/skills | `skills/in-progress/writing-fragments` | `6f7f783` |
 | writing-shape | `skills/knowledge/writing-shape` | mattpocock/skills | `skills/in-progress/writing-shape` | `6f7f783` |
@@ -74,7 +95,14 @@ The three repo sources are MIT licensed; the copies listed at the end keep their
 
 Six of these rows are playbooks inside pstack's `poteto-mode` skill, not skills of their own: autonomous-run, eval, hillclimb, perf-issue, refactoring and trace-forensics. A playbook has no frontmatter, so theirs is this repo's. `skills/engineering/trace-forensics/SKILL.md` holds both of its playbooks: `trace-forensics.md`, then `runtime-forensics.md` as its `## Runtime forensics` section. `arena` and `swarm` leave out upstream's `disable-model-invocation: true`, since pstack's `poteto-mode` routes to them by name (fan-out, bakeoff); keep that when refreshing.
 
-`deslop` comes from Cursor's `cursor-team-kit` plugin, not pstack, so its licence is `licenses/cursor-team-kit.txt`; its frontmatter adds `license` and `metadata` naming that origin. It is kept here and not published.
+The cursor-team-kit rows come from Cursor's `cursor-team-kit` plugin, not pstack, so their licence is `licenses/cursor-team-kit.txt`. Each skill's frontmatter adds `license` and `metadata` naming that origin. They stay in the private source repo, so the published copy carries their rows without their folders; an update in the published copy skips a row whose folder is missing. Upstream's `weekly-review` is `ctk-weekly-review` here, since the user has a `weekly-review` of their own. These are the changes to upstream's text, each where it breaks outside Cursor; keep them when refreshing:
+
+- `pr-review-canvas` opens its page in a browser, or gives the user the URL, in place of Cursor's in-app browser.
+- `workflow-from-chats` reads "recent agent chats" for "recent Cursor chats" in its description, and its Scope adds a line that points at the `recall` skill's `transcripts.md`.
+- `ci-watcher`'s `model: fast` is Claude Code's `model: haiku` and Codex's `model_reasoning_effort = "low"`; its `is_background: true` is Claude Code's `background: true`, and Codex has no such field.
+- `thermo-nuclear-code-quality-review` (subagent) names Claude Code's `Agent` tool and its `general-purpose` and `Explore` agents, or Codex's `spawn_agent` and its `worker` and `explorer` agents, for Cursor's `Task` tool and its `shell` and `explore` types, and drops "in the cursor-team-kit plugin".
+- Each subagent is one file per harness, in the format that harness reads: a Markdown file with frontmatter for Claude Code, a TOML file with `developer_instructions` for Codex. `subagents/AGENTS.md` says how they load.
+- The two `.mdc` rules are not copied. `rules/core.md` § Code's imports line states `no-inline-imports` in this repo's words; `typescript-best-practices`' Exhaustiveness row already states `typescript-exhaustive-switch`.
 
 `skills/knowledge/recall/transcripts.md` is this repo's own: upstream's `SKILL.md` names Cursor's transcript path, and ours points at this file instead. Keep it when refreshing.
 
