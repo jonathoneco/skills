@@ -28,6 +28,7 @@ Agents call the MCP tool. The `executor` CLI rides a device login that lapses, a
 - Executor cuts an `execute` result's text at 30,000 characters, mid-string, so the text of a larger result never parses as JSON: return only what you need. Inside Hermes, a spilled result's file can't recover it either: long strings inside its `<mcp-result-metadata>` block are cut at 30,000 characters too. Page the source (`offset`/`limit`), or pull it to a file from a script.
 - Return only the fields the step needs; the whole return value enters your context. Batch related reads in one `execute` and return one compact object.
 - Reach the network only through connection tools, since `execute` has no `fetch`. Find tools with `tools.search`; enumerating the `tools` proxy throws.
+- The runtime is QuickJS, with no `Buffer`, `atob`, `btoa`, `TextEncoder` or `TextDecoder`. A base64 field arrives as a plain string, such as each part's `body.data` (base64url) in a Gmail `messages.get` with `format: "full"`. Decode it by hand in the code and return only the part the step needs; return the raw string to decode outside the sandbox only when it stays under the 30,000-character cut.
 
 ```typescript
 const r = await tools["example-api.user.exampleConnection.list_items"]({ limit: 10 });
@@ -37,7 +38,7 @@ return r.data;
 
 ## Send a file
 
-An upload op whose body is `multipart/form-data` takes the file as a `ToolFile` in its file field: `{ _tag: "ToolFile", name, mimeType, encoding: "base64", data, byteLength }`. A plain string there arrives as a missing field (Notion answers `body.file should be defined`). The sandbox has no `btoa` or `TextEncoder`, so build a text file's bytes with this helper:
+An upload op whose body is `multipart/form-data` takes the file as a `ToolFile` in its file field: `{ _tag: "ToolFile", name, mimeType, encoding: "base64", data, byteLength }`. A plain string there arrives as a missing field (Notion answers `body.file should be defined`). Build a text file's bytes with this helper:
 
 ```typescript
 const toolFile = (name, mimeType, text) => {

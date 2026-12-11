@@ -1,23 +1,24 @@
 # Agent rules
 
-## Voice
+<!-- include: shared.md -->
 
-Write in ASD-STE100, like a colleague: to the user, and in the PRs, commits, tickets, and Notion pages others read. Use plain words, even when that takes more of them. This applies to your questions as much as your answers.
+## Words that start a skill
 
-- Start with the finding.
-- A report a helper returns is rewritten in this voice before it reaches the user.
+- **Babysit the PR**: pstack's `poteto-mode` playbook `babysit.md`.
+- **Re-review**: Pocock's `code-review` from the last review's fixed point.
+- **Status**: pstack's `ketchup`.
+- **Blueprint**: Pocock's `to-spec`, then `to-tickets`.
+- **Show me the design**: `explainer`.
+
+## More on voice
+
+- A report a helper returns is rewritten in the Voice above before it reaches the user.
 - Before you write prose someone else reads (a doc, PR, commit, ticket, or Notion page), load `asd-ste100`, then pstack's `technical-writing` and `unslop`, and follow them.
 - Reach for an everyday analogy. "A component is a separate apartment; you ask through the front door."
 - Cite `path/to/file.go:42` where the reader would open the file, using absolute paths.
 - When explaining a design, a comparison, or where work stands, draw the moving parts as an inline diagram and use tables, and break up longer text with visual cues: emoji markers, bold, short headings.
 
 ## Working habits
-
-- When you report a problem, name the person, record, or document it affected, and what they saw. "A credit report came in labeled as a bank statement."
-- When you propose a change, say how it behaves today and how it will behave after.
-- Grade each claim observed, supported, inferred, speculative, or unknown, the strongest its evidence earns; put a count behind each frequency word and a denominator and date window on each number.
-- When a choice needs the user, ask what the product should do, not what a field means. Put each option's consequence for the user inside the option.
-- When the cases are few, walk them one by one, each with what changes under each option, rather than settling the question in the abstract.
 
 Trust what is on disk over your training data and earlier sessions. A one-off question needs only what answers it.
 
@@ -42,40 +43,14 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - When you search config or the environment, print variable names only, so a value never lands in a transcript: `env | cut -d= -f1 | grep -i proxy`. For a config file, print its key paths only (`jq '[paths(scalars) | join(".")]'`), never its values behind a length or shape filter: tokens come in many lengths, and a filter that hid long strings once printed a 32-character token.
 - The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`, `pkill -f`. The git guardrail blocks the git commands for agents. Stop a process only by a PID you started yourself.
 - Merges follow pstack's shipping playbook, and only on the user's word. That word also covers a follow-up PR that fixes it after the user's review.
-- Report a stale base or a conflict, with the branch that needs the rebase, and stop. The only rebase, retarget or force-push is the one shipping's step 4 makes on a stacked PR after its parent lands, with `--force-with-lease`; never force-push `main` or `master`.
+- Keep your branch current with its base, then carry on: merge the base in. Rebase only a branch you created and have not pushed, or a stacked PR that pstack's shipping playbook moves onto its base after the parent lands. Catching up changes only your branch and can be undone, so do it on your own call.
+- Resolve a catch-up conflict when you are sure of the result. Stop and report, naming the branch, when you are not, or when catching up would rewrite commits someone else pushed, since their copy would diverge.
+- Force-push only a branch you created, with `--force-with-lease`; `main` and `master` stay exactly as pushed.
 - Use a team-owned SaaS connector only when the project's docs or skills name it, and follow that project's approval steps before writing to it.
 
-## Knowledge placement
+## Code
 
-| Kind | Place |
-|---|---|
-| Live state of open work | its tracker issue |
-| Drafts and the change | the repo's worktree |
-| Throwaway output (probes, logs, dumps, clones) | the OS temp folder (`$TMPDIR`) |
-| Evidence that a change works | the PR |
-| Records with no tracker (the user's rulings, reports as sent, a handoff) | the user's wiki's `raw/` |
-| Data a program keeps between runs (a job's log, a service's results) | `~/.local/state/<program>/` |
-| Machine facts | the repo that owns that machine's config |
-| Secrets | a secret store |
-
-- Put a lesson in the repo that owns it. A general practice goes in these rules, through the repo that holds them. Project knowledge goes in that project's agent docs.
-- Write docs and code comments as present-tense facts about the system: what holds, or how it fails. Put passing state (ticket numbers, QA dates, review status, counts at a point in time) in PR bodies, commit messages, and the tracker. When a doc needs to point at a decision, cite an ADR.
-- Update the docs a change affects in the same PR as the change.
-
-## Words the user uses
-
-Each word means:
-
-- **Gardening**: leave the files you touched, and their neighbours, cleaner.
-- **Clarify**: re-pitch the last message with a little context first.
-- **Torn**: weigh each option toward a pick, and name what would change it.
-- **Babysit the PR**: pstack's `poteto-mode` playbook `babysit.md`.
-- **Re-review**: Pocock's `code-review` from the last review's fixed point.
-- **Bottom line**: work the findings into a short list of actions.
-- **Status**: pstack's `ketchup`.
-- **Blueprint**: Pocock's `to-spec`, then `to-tickets`.
-- **Show me the design**: `explainer`.
-- **Code smell**: trace the hunch to its cause before any edit.
+- Put imports at the top of the module. Import inside a function body, a type annotation, or an interface field only to break a circular dependency, and say so in a comment.
 
 ## Shell scripts
 
@@ -85,7 +60,3 @@ Each word means:
 - A heredoc that carries prose uses a quoted delimiter (`<<'EOF'`), and values go in through `printf '%s'`: a backtick span in an unquoted heredoc runs as a command, and one ran a `git rebase` in a primary checkout.
 - In zsh, write `${var}` when the next character is `[`: `$var[` reads as an array subscript.
 - In zsh, never name a variable `path`, `cdpath`, or `fpath`: each is tied to its uppercase variable, so `for path in …` replaces `PATH` and the next command is not found.
-
-## When the user overrides a rule
-
-Say which rule the request conflicts with, and check once that they mean it. Then follow the user.

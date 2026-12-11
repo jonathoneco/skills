@@ -107,9 +107,19 @@ def link_skills(skills):
         note(f"{target}: {added} skill links added or moved, {len(skills)} skills to link")
 
 
+def rules_text():
+    """rules/core.md, with each `<!-- include: <file> -->` line replaced by that file from rules/."""
+    rules = os.path.join(ROOT, "rules")
+    core = open(os.path.join(rules, "core.md")).read()
+
+    def include(match):
+        return open(os.path.join(rules, match.group(1))).read().rstrip("\n")
+
+    return re.sub(r"^<!-- include: (\S+) -->$", include, core, flags=re.M).strip()
+
+
 def write_rules():
-    core = open(os.path.join(ROOT, "rules", "core.md")).read().strip()
-    block = f"{BEGIN}\n{core}\n{END}"
+    block = f"{BEGIN}\n{rules_text()}\n{END}"
     for path in (os.path.join(CLAUDE, "CLAUDE.md"), os.path.join(CODEX, "AGENTS.md")):
         if os.path.islink(path):
             note(f"kept {path}: it is a link, so the rules come from where it points")

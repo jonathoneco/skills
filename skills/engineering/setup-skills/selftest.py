@@ -50,7 +50,10 @@ def snapshot(home):
 home = tempfile.mkdtemp()
 run(home)
 claude_md = read(os.path.join(home, ".claude", "CLAUDE.md"))
-check("fresh: rules block holds core.md", read(os.path.join(ROOT, "rules", "core.md")).strip() in claude_md)
+check("fresh: rules block holds core.md",
+      all(line in claude_md for line in read(os.path.join(ROOT, "rules", "core.md")).splitlines() if not line.startswith("<!-- include:")))
+check("fresh: rules block holds shared.md in place of its include line",
+      read(os.path.join(ROOT, "rules", "shared.md")).strip() in claude_md and "<!-- include:" not in claude_md)
 check("fresh: Codex rules match Claude's", read(os.path.join(home, ".codex", "AGENTS.md")) == claude_md)
 check("fresh: a shared skill resolves in both tools", all(os.path.isfile(os.path.join(home, d, "skills", "explainer", "SKILL.md")) for d in (".agents", ".claude")))
 check("fresh: no hooks are added to either tool",

@@ -1,3 +1,5 @@
 interface:
   display_name: "Simplify"
   short_description: "Clean up the changed code without changing behavior"
+policy:
+  allow_implicit_invocation: false
