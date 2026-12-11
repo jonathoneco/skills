@@ -8,7 +8,7 @@ The user's agent skills for Claude Code and Codex, and the rules both tools read
 - Sessions load the main checkout, so a change reaches them when it merges and `main` is pulled, on every machine that uses them.
 - When a helper makes the edit, read its whole diff before the commit is pushed, and check it against the ruling it carries out.
 - When one PR names a skill another PR adds, merge the one that adds it first.
-- The rules every install reads live in `rules/core.md`.
+- The rules every install reads live in `rules/core.md`, which includes `rules/shared.md`.
 
 ## Skills copied from upstream
 
