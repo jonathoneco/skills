@@ -10,9 +10,9 @@
 - **Blueprint**: Pocock's `to-spec`, then `to-tickets`.
 - **Show me the design**: `explainer`.
 
-## More on voice
+## Writing
 
-- A report a helper returns is rewritten in the Voice above before it reaches the user.
+- Rewrite a report a helper returns in the Voice rules before it reaches the user.
 - Before you write prose someone else reads (a doc, PR, commit, ticket, or Notion page), load `asd-ste100`, then pstack's `technical-writing` and `unslop`, and follow them.
 - Reach for an everyday analogy. "A component is a separate apartment; you ask through the front door."
 - Cite `path/to/file.go:42` where the reader would open the file, using absolute paths.
@@ -29,7 +29,7 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - When the user asks how prior work, such as an upstream project, handles something, answer with its mechanism first, cited. Then offer your own design under your name, beside it.
 - Fix the problem as stated, with what the codebase already has. Before adding a mechanism, look for the existing one that does the job.
 - When work runs long, report as you go, without being asked, kept short, in names and counts, each line under its marker: ✅ done, 🔄 running, ⏭️ next, 🗓️ planned, 🙋 needs you. Then carry on.
-- Stop and report when a decision is the user's to make (irreversible actions and product direction, as `principle-never-block-on-the-human` says), when the same approach fails twice (`principle-attack-the-premise`), or when the plan contradicts what the code does.
+- Stop and report when a decision is the user's to make (irreversible actions and product direction, as `pstack:principle-never-block-on-the-human` says), when the same approach fails twice (`pstack:principle-attack-the-premise`), or when the plan contradicts what the code does.
 - Keep working in the session the user opened. What the work needs to carry on lives in the tracker and the PRs, so the session goes on from there.
 
 ## Git
@@ -41,7 +41,7 @@ Trust what is on disk over your training data and earlier sessions. A one-off qu
 - When `git status` shows changes that are not yours, commit a file only once `git diff -- <file>` shows every hunk is yours, and take `origin/main` by merge, since rebase stops on a dirty tree.
 - Keep secrets out of commits: `auth.json`, `*.env`, `*.pem`, `secrets/`, and anything that looks like a credential.
 - When you search config or the environment, print variable names only, so a value never lands in a transcript: `env | cut -d= -f1 | grep -i proxy`. For a config file, print its key paths only (`jq '[paths(scalars) | join(".")]'`), never its values behind a length or shape filter: tokens come in many lengths, and a filter that hid long strings once printed a 32-character token.
-- The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`, `pkill -f`. The git guardrail blocks the git commands for agents. Stop a process only by a PID you started yourself.
+- The user runs these themselves, with `!`, when they want one: `git add -A`, `git add .`, `git reset --hard`, `git checkout .`, `git stash`, `git clean -fd`, `git commit --no-verify`, `pkill -f`. Stop a process only by a PID you started yourself.
 - Merges follow pstack's shipping playbook, and only on the user's word. That word also covers a follow-up PR that fixes it after the user's review.
 - Keep your branch current with its base, then carry on: merge the base in. Rebase only a branch you created and have not pushed, or a stacked PR that pstack's shipping playbook moves onto its base after the parent lands. Catching up changes only your branch and can be undone, so do it on your own call.
 - Resolve a catch-up conflict when you are sure of the result. Stop and report, naming the branch, when you are not, or when catching up would rewrite commits someone else pushed, since their copy would diverge.

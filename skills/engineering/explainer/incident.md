@@ -8,8 +8,8 @@ Something broke. The reader decides what to fix and in what order. Their agent p
 2. **The record.** Pick the record that shows it best, from step 1. Done when its id, its state, and the time that state was read are written down.
 3. **The mechanism.** Trace what produced that state, every step, in the code and the logs, with pstack's `how`. Done when each step cites its file or log line, and where the team's belief about the system differed from what it did is stated.
 4. **Failure modes.** Find which failures the same mechanism produces, and set aside the symptoms that only happened at the same time, saying why. Done when each mode is marked still live, with what fires next, such as a paused job, a queued email, or a pending sync, or contained.
-5. **Rank.** Count the records each mode hit against its total, compare a control case the bug spared, and find when it started and what changed, with the `why` skill. Done when the modes are ordered by who they hurt and how often, each with its count.
-6. **Fixes.** For each mode, list the fixes that end it at its root cause (the `principle-fix-root-causes` skill), and test each against the real cases it must still allow, such as two people who share a name, and the working behavior it must keep. Done when each fix sits in the fix, repair, or call bucket (SKILL.md's step 2), and anyone downstream who must act is named.
+5. **Rank.** Count the records each mode hit against its total, compare a control case the bug spared, and find when it started and what changed, with pstack's `why`. Done when the modes are ordered by who they hurt and how often, each with its count.
+6. **Fixes.** For each mode, list the fixes that end it at its root cause (`pstack:principle-fix-root-causes`), and test each against the real cases it must still allow, such as two people who share a name, and the working behavior it must keep. Done when each fix sits in the fix, repair, or call bucket (SKILL.md's step 2), and anyone downstream who must act is named.
 
 **The takeaway carries** the modes, the fixes, and the calls, from steps 5 and 6.
 
