@@ -8,7 +8,7 @@ Reads every .md under <repo>/skills and reports, as file:line, each pointer that
 nothing: a skill named in backticks or bold that no installed skill carries, a file named
 as "the `x` skill's `file.md`" that is not in that skill's folder, a relative link that does
 not resolve, and a SKILL.md whose frontmatter lacks a name matching its folder or a
-description, or whose field holds an unquoted value with `: ` in it, which YAML rejects. It also reports a skill Claude Code keeps from firing on its own (a
+description, or whose field holds an unquoted value with `: ` in it, which YAML rejects. A name written as pstack's `x` or Pocock's `x` is that plugin's, so it is not checked. It also reports a skill Claude Code keeps from firing on its own (a
 `disable-model-invocation: true` in its frontmatter, or `name-only` in the user's
 `~/.claude/settings.json` `skillOverrides`) whose `agents/openai.yaml` lacks Codex's
 `allow_implicit_invocation: false`, and the reverse. Exits 1 when it finds any.
@@ -37,7 +37,7 @@ except OSError:
     ELSEWHERE = set()
 
 NAMED = re.compile(r"`([a-z0-9][a-z0-9-]*)` skill(?:'s `([^`]+)`)?")
-PRINCIPLE = re.compile(r"`(principle-[a-z0-9-]+)`")
+PRINCIPLE = re.compile(r"(?<!pstack's )`(principle-[a-z0-9-]+)`")
 BOLD = re.compile(r"(?:\*\*([a-z0-9][a-z0-9-]*)\*\* principle skill|(?:[Tt]he|[Rr]un|via|per) \*\*([a-z0-9][a-z0-9-]*)\*\* skill)")
 LINK = re.compile(r"\]\(<?([^)\s#>]+)>?(?:#[^)]*)?\)")
 FENCE = re.compile(r"^\s*```")
