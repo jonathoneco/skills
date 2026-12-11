@@ -1,3 +1,0 @@
-interface:
-  display_name: "Principle: Type System Discipline"
-  short_description: "Make illegal states unrepresentable"

@@ -1,3 +1,0 @@
-interface:
-  display_name: "Principle: Migrate Callers, Delete Legacy APIs"
-  short_description: "Move callers and delete the old API together"
