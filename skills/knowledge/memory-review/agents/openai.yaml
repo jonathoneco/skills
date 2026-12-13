@@ -1,0 +1,3 @@
+interface:
+  display_name: "Memory review"
+  short_description: "A Hermes bot's weekly review of its memory and own skills"

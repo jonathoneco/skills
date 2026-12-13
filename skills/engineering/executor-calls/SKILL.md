@@ -61,7 +61,13 @@ const toolFile = (name, mimeType, text) => {
 };
 ```
 
-Put the file's text in the `execute` code as a string literal, built outside the sandbox with `JSON.stringify(text)`. Done when the reply shows the upload received, with any byte count it reports equal to `byteLength`.
+Put the file's text in the `execute` code as a string literal, built outside the sandbox with `JSON.stringify(text)`.
+
+A binary file (a Word file, a PDF) goes in as its base64, computed outside the sandbox: the ToolFile's `data`, with `byteLength` the file's size, or a `bodyBase64` field (below). One that is too large to type into a tool call rides in a code file: a script writes the `execute` code to a `.ts` file with the base64 as a string literal and runs it through the toolkit's MCP URL, with the `executor` skill's `scripts/executor-toolkit-exec`.
+
+A Google Discovery integration (Google Drive) takes an upload's bytes on the op whose name ends in `Media`, as `bodyBase64` with `uploadType: "media"`; the op without the suffix takes only metadata. Drive's `drive.files.createMedia` makes an `Untitled` file in My Drive's root, so ask it for `parents` in `fields` and follow it with `drive.files.update({ fileId, addParents: <folder id>, removeParents: <that parent>, body: { name } })` to name the file and move it into its folder.
+
+Done when the reply shows the upload received: a byte count it reports equals `byteLength`, or its checksum equals the local file's (ask Drive's `createMedia` for `md5Checksum` in `fields`), and a Drive file read back after `files.update` carries its name and its folder's id in `parents`.
 
 ## Paused calls
 

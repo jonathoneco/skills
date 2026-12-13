@@ -36,10 +36,11 @@ A rebuild writes the page again from its source. A page that holds HTML blocks i
 | Write or replace the body | `notion-update-page` with the page's markdown | `PATCH /v1/pages/{id}/markdown`, or `ntn pages edit <id>`; the blocks API (`PATCH /v1/blocks/{id}/children`) for a block the markdown can't make |
 | Set the icon or cover | `notion-update-page` with `icon` or `cover` | `PATCH /v1/pages/{id}` with `icon` or `cover` |
 | Make an HTML block | `notion-create-attachment` with the file's HTML as `content` (up to 200 KiB), then `<embed src="file-upload://<id>"></embed>` on its own line in a page update; the bare upload link lands as plain text | `POST /v1/file_uploads` with the `.html` filename and `content_type: text/html`, then `POST /v1/file_uploads/{id}/send` with the file as multipart `file`; or `ntn files create --filename "<title>.html" --content-type text/html`. Then an `embed` block with `file_upload.id` and the caption through the blocks API |
+| Attach a file (Word, PDF) | Not tried | The upload as in the row above, with the file's own name and type; then a `file` block, `file: {type: "file_upload", file_upload: {id}}`, through the blocks API; then the body through the markdown route's `insert_content` with `position: {type: "end"}`, so the file sits first |
 | Delete a block | — | `DELETE /v1/blocks/{id}` |
 | Make a child page | `notion-create-pages` with the page as parent | `POST /v1/pages` with the page as parent, or `ntn pages create --parent page:<id>` |
 
-- Through Executor, the send call's `file` is a `ToolFile` (the `executor-calls` skill's Send a file).
+- Through Executor, the REST ops are `fileUploads.createAFileUpload`, `fileUploads.sendAFileUpload`, `blocks.patchBlockChildren`, and `pages.updatePageMarkdown`, and the send call's `file` is a `ToolFile` (the `executor-calls` skill's Send a file).
 - The blocks API nests children two levels deep per request and takes 100 blocks per array; Notion averages about three requests a second. Retry an append only on `rate_limited`, since a retried append can duplicate its blocks.
 - A long call through `ntn` is usually stdin waiting: redirect it from `/dev/null`. A timed-out call usually didn't apply, so read before retrying.
 
@@ -57,7 +58,8 @@ What goes wrong:
 - Two tables with nothing between them merge into one; put a divider between them.
 - Every table column starts the same width, and no route sets widths.
 - Markdown names a background `gray_bg`; the blocks API names it `gray_background`. A malformed callout tag hangs the `ntn` CLI on a hidden prompt.
-- An edit replaces the whole page. A child page missing from the markdown counts as a deletion, and the call refuses; carry a `<page url>` line for every child, and leave `allow_deleting_content` unset.
+- Copy each `update_content` `old_str` from the page as read back. Notion rewrites text on save, such as a bare domain turned into a link, so a string copied from the source markdown fails with "No matches found".
+- A `replace_content` edit replaces the whole page. A child page missing from the markdown counts as a deletion, and the call refuses; carry a `<page url>` line for every child, and leave `allow_deleting_content` unset.
 - An H1 holding a colon leaves a created page's title empty, and `ntn pages create` under a page parent keeps the H1 as the first body block. Set the title as a property and write the body without an H1.
 - A Mermaid block made through any route shows both its code and its drawing, and the view can't be set.
 - One write holds at most 5,000 blocks, and a page too heavy fails the same way on every retry: split it into child pages.
