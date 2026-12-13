@@ -24,9 +24,9 @@ The facts file may hold a longer record for each file below, under the same head
 - [connections.md](connections.md): when you need one connection's auth, policy, notes, or identity, before reconnecting a connection, or before approving an API's reads one by one. Tool addresses, read-only approvals, and each provider's quirks.
 - [references/execute-recipes.md](references/execute-recipes.md): recipes inside `execute`: Gmail bodies, Granola meetings, Notion page edits and HTML blocks, batched Linear work, parallel calls.
 
-## New third-party APIs become connections
+## New apps and APIs become connections
 
-A new API that takes a key (a judgment model, a SaaS API) becomes an Executor connection, built from the vendor's OpenAPI spec when one exists. Toolkit policies then scope who may call it, and both `execute` and no-model scripts (the CLI's script key, below) reach it. It replaces a key in a bot's `.env`, a vendor SDK, and a community MCP server or plugin. Add it as [deployment.md](deployment.md) § Adding a connection says.
+A new API or app, whether it takes a key (a judgment model, a SaaS API) or an OAuth sign-in (Google Drive), becomes an Executor connection, built from the vendor's OpenAPI spec or Google's Discovery document when one exists. Toolkit policies then scope who may call it, and both `execute` and no-model scripts (the CLI's script key, below) reach it. It replaces a key in a bot's `.env`, a vendor SDK, a community MCP server or plugin, and the harness's own hosted connector for that app. The facts file's **New connections** names who adds it and how the request reaches them. When that is you, add it as [deployment.md](deployment.md) § Adding a connection says; otherwise hand it over as that line says, and the work that needs it waits.
 
 ## An empty toolkit
 
@@ -44,3 +44,5 @@ A script with no model calls a tool through the Executor CLI:
 - Pass the input as `@<file>` and send stdout to a file. On a pipe, CLI 1.6.10 stops after the first 65,536 bytes and still exits 0.
 - Keep the key out of output, command lines, logs and files.
 - When the facts file's **Scripts with no model** names a script of the user's that already does this, copy it.
+
+`executor call` runs under the user's account-level policies, not a toolkit's rows, so a write a bot's toolkit approves can pause there with nothing on stdout. A call the toolkit's rules should decide goes through the toolkit with the same key: write the `execute` code to a `.ts` file and run `python3 -I scripts/executor-toolkit-exec <toolkit> <file.ts>` from this skill's folder. Done when it prints the call's result. Exit 2 means the call paused, and the pause ends with the script: a write that waits for the user's approval goes through your client's `execute`, where the `executor-calls` skill's paused-call steps apply.

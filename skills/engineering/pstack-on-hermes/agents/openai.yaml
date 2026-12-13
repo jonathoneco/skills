@@ -1,0 +1,3 @@
+interface:
+  display_name: "pstack on Hermes"
+  short_description: "Map pstack's Cursor names to a Hermes bot's tools"

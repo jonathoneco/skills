@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Run one Executor `execute` call through a toolkit's MCP URL, so the toolkit's rules decide it.
+
+Usage: executor-toolkit-exec <toolkit-slug> <file.ts>     (run with `python3 -I`, or directly)
+
+The server is `executorUrl` in the user's facts file, facts/facts.md at the root of the home repo
+that holds this skill's real folder; the route is <executorUrl>/mcp/toolkits/<toolkit-slug>. The
+bearer token is the script key in ~/.config/executor/script-api-key, never printed. Prints the
+result. On a pause it prints the pause and exits 2; the paused call ends with this script, since it
+never resumes. Exits 1 on an error reply.
+"""
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+
+FACTS = pathlib.Path(__file__).resolve().parents[4] / "facts" / "facts.md"
+
+
+def executor_url():
+    """`executorUrl` from the json block of the user's facts file."""
+    if not FACTS.is_file():
+        sys.exit(f"executor-toolkit-exec: no facts file at {FACTS}: this skill's folder must sit in a home repo's .agents/skills/")
+    blocks = re.findall(r"^```json\n(.*?)^```", FACTS.read_text(), re.M | re.S)
+    if len(blocks) > 1:
+        sys.exit(f"executor-toolkit-exec: {FACTS} holds {len(blocks)} json blocks; keep only the one under ## Fields scripts read")
+    url = json.loads(blocks[0]).get("executorUrl") if blocks else None
+    if not url:
+        sys.exit(f"executor-toolkit-exec: set executorUrl in the json block of {FACTS}")
+    return url.rstrip("/")
+
+
+def main():
+    if len(sys.argv) != 3 or not pathlib.Path(sys.argv[2]).is_file():
+        sys.exit("usage: executor-toolkit-exec <toolkit-slug> <file.ts>")
+    code = pathlib.Path(sys.argv[2]).read_text()
+    if not code.strip():
+        sys.exit("executor-toolkit-exec: the code file is empty")
+    url = f"{executor_url()}/mcp/toolkits/{sys.argv[1]}"
+    key = pathlib.Path.home() / ".config/executor/script-api-key"
+    if not key.is_file():
+        sys.exit(f"executor-toolkit-exec: no script key at {key}")
+    token = key.read_text().strip()
+    state = {"session": None, "id": 0}
+
+    def call(method, params=None, notify=False):
+        body = {"jsonrpc": "2.0", "method": method}
+        if params is not None:
+            body["params"] = params
+        if not notify:
+            state["id"] += 1
+            body["id"] = state["id"]
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        }
+        if state["session"]:
+            headers["Mcp-Session-Id"] = state["session"]
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            state["session"] = resp.headers.get("Mcp-Session-Id") or state["session"]
+            raw = resp.read().decode()
+        if notify or not raw.strip():
+            return {}
+        if raw.lstrip().startswith("{"):
+            return json.loads(raw)
+        datas = [line[5:].strip() for line in raw.splitlines() if line.startswith("data:")]
+        return json.loads(datas[-1])
+
+    call("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                        "clientInfo": {"name": "executor-toolkit-exec", "version": "1"}})
+    call("notifications/initialized", notify=True)
+    reply = call("tools/call", {"name": "execute", "arguments": {"code": code}})
+    if "error" in reply:
+        print(json.dumps(reply["error"]))
+        sys.exit(1)
+    text = "\n".join(c.get("text", "") for c in reply.get("result", {}).get("content", []))
+    print(text)
+    if text.lstrip().lower().startswith("execution paused"):
+        sys.exit(2)
+    if reply.get("result", {}).get("isError"):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
